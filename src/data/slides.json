@@ -1,5 +1,14 @@
 [
   {
+    "id": "pi-exts-claude",
+    "slug": "pi-exts-claude",
+    "type": "revealjs",
+    "title": "Pi, Extended: Ten Extensions for the Pi Coding Agent",
+    "description": "An animated tour of ten Pi extensions: what each one is for, the problem it solves, how to use it, and why you'll want it.",
+    "date": "2026-11-30",
+    "cover": "/slides/pi-exts-claude/deck/cover.png"
+  },
+  {
     "id": "pi-exts-agy",
     "slug": "pi-exts-agy",
     "type": "revealjs",
