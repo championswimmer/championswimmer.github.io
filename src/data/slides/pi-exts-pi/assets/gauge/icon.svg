@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><title>pi-gauge</title>
+<clipPath id="ci"><rect width="512" height="512" rx="88"/></clipPath>
+<rect width="512" height="512" rx="88" fill="#161d27"/>
+<g clip-path="url(#ci)" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" shape-rendering="crispEdges"><path d="M32 0V512M0 32H512M64 0V512M0 64H512M96 0V512M0 96H512M128 0V512M0 128H512M160 0V512M0 160H512M192 0V512M0 192H512M224 0V512M0 224H512M256 0V512M0 256H512M288 0V512M0 288H512M320 0V512M0 320H512M352 0V512M0 352H512M384 0V512M0 384H512M416 0V512M0 416H512M448 0V512M0 448H512M480 0V512M0 480H512"/></g>
+<rect x="6" y="6" width="500" height="500" rx="82" fill="none" stroke="#495059" stroke-width="2"/>
+<path d="M28 48V28H48 M464 28H484V48 M28 464V484H48 M464 484H484V464" fill="none" stroke="#757d89" stroke-width="2"/>
+<g shape-rendering="crispEdges"><rect x="87" y="277" width="46" height="46" fill="#4D9ABF"/><rect x="98" y="221" width="46" height="46" fill="#4D9ABF"/><rect x="130" y="174" width="46" height="46" fill="#F1BE58"/><rect x="177" y="142" width="46" height="46" fill="#F1BE58"/><rect x="233" y="131" width="46" height="46" fill="#F1BE58"/><rect x="289" y="142" width="46" height="46" fill="#F09082"/><rect x="336" y="174" width="46" height="46" fill="#495059"/><rect x="368" y="221" width="46" height="46" fill="#495059"/><rect x="379" y="277" width="46" height="46" fill="#495059"/><rect x="261" y="234" width="32" height="32" fill="#ebe7e4"/><rect x="275" y="199" width="32" height="32" fill="#ebe7e4"/><rect x="228" y="272" width="56" height="56" fill="#ebe7e4"/><rect x="244" y="288" width="24" height="24" fill="#161d27"/><rect x="88" y="348" width="336" height="24" fill="#757d89"/></g>
+</svg>

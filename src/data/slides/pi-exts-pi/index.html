@@ -1,0 +1,2198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
+<title>The Pi Extension Suite — 10 Extensions for Pi</title>
+<link rel="stylesheet" href="assets/shared/vendor/reset.css">
+<link rel="stylesheet" href="assets/shared/vendor/reveal.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="pi-combined">
+<div class="pi-nav-hud is-hidden" id="pi-nav-hud">
+  <span class="dot"></span>
+  <span class="idx">01/10</span>
+  <span class="name">pi-context-usage</span>
+  <a class="map-btn" href="#/ecosystem-map" title="Jump to Ecosystem Map (M)">[M] Map</a>
+</div>
+<div class="reveal"><div class="slides">
+<section id="pi-cover" class="pi-slide pi-intro pi-cover" data-ext="pi" aria-label="The Pi extension suite cover">
+  <div class="cover-grid" aria-hidden="true"></div>
+  <div class="cover-orbit orbit-one" aria-hidden="true"></div>
+  <div class="cover-orbit orbit-two" aria-hidden="true"></div>
+  <div class="cover-icon-cloud" aria-hidden="true">
+    <img src="assets/shared/icons/context-usage.svg" class="cover-chip chip-1" alt="">
+    <img src="assets/shared/icons/gauge.svg" class="cover-chip chip-2" alt="">
+    <img src="assets/shared/icons/faster.svg" class="cover-chip chip-3" alt="">
+    <img src="assets/shared/icons/context-prune.svg" class="cover-chip chip-4" alt="">
+    <img src="assets/shared/icons/cache-graph.svg" class="cover-chip chip-5" alt="">
+    <img src="assets/shared/icons/context-decisions.svg" class="cover-chip chip-6" alt="">
+    <img src="assets/shared/icons/checklist.svg" class="cover-chip chip-7" alt="">
+    <img src="assets/shared/icons/subagent-manager.svg" class="cover-chip chip-8" alt="">
+    <img src="assets/shared/icons/background-monitor.svg" class="cover-chip chip-9" alt="">
+    <img src="assets/shared/icons/gh-footer.svg" class="cover-chip chip-10" alt="">
+  </div>
+  <div class="cover-copy">
+    <p class="eyebrow cover-kicker"><span class="live-dot"></span> A better cockpit for coding agents</p>
+    <h1>The Pi<br><em>extension</em> suite.</h1>
+    <p class="cover-lede">Ten focused tools that make context visible, work observable, and every agent session a little more deliberate.</p>
+    <div class="cover-actions">
+      <a class="pi-action primary" href="#/act-1">Enter the suite <span aria-hidden="true">→</span></a>
+      <a class="pi-action text" href="#/ecosystem-map">Explore the map <span aria-hidden="true">⌘</span></a>
+    </div>
+    <p class="cover-meta">10 extensions <span>·</span> 72 authored slides <span>·</span> 3 acts</p>
+  </div>
+  <div class="cover-mark" aria-hidden="true"><span>π</span><small>PI / EXTENSIONS</small></div>
+</section>
+
+<section id="ecosystem-map" class="pi-slide pi-intro pi-map" data-ext="pi" aria-label="Pi extension ecosystem map">
+  <header class="map-heading">
+    <div>
+      <p class="eyebrow">Choose your entry point</p>
+      <h2>One system. <em>Ten levers.</em></h2>
+    </div>
+    <p class="map-hint"><kbd>M</kbd> returns here · select a chapter to jump</p>
+  </header>
+  <nav class="chapter-map" aria-label="Pi extension chapters">
+    <a href="#/context-usage-1" class="map-card tone-blue"><img src="assets/shared/icons/context-usage.svg" alt=""><span class="map-num">01</span><strong>context-usage</strong><small>See the window</small></a>
+    <a href="#/gauge-1" class="map-card tone-gold"><img src="assets/shared/icons/gauge.svg" alt=""><span class="map-num">02</span><strong>gauge</strong><small>Feel the speed</small></a>
+    <a href="#/faster-1" class="map-card tone-coral"><img src="assets/shared/icons/faster.svg" alt=""><span class="map-num">03</span><strong>faster</strong><small>Choose priority</small></a>
+    <a href="#/context-prune-1" class="map-card tone-coral"><img src="assets/shared/icons/context-prune.svg" alt=""><span class="map-num">04</span><strong>context-prune</strong><small>Keep what matters</small></a>
+    <a href="#/cache-graph-1" class="map-card tone-gold"><img src="assets/shared/icons/cache-graph.svg" alt=""><span class="map-num">05</span><strong>cache-graph</strong><small>Watch the cache</small></a>
+    <a href="#/context-decisions-1" class="map-card tone-ice"><img src="assets/shared/icons/context-decisions.svg" alt=""><span class="map-num">06</span><strong>decisions</strong><small>Pick the right skill</small></a>
+    <a href="#/checklist-1" class="map-card tone-sage"><img src="assets/shared/icons/checklist.svg" alt=""><span class="map-num">07</span><strong>checklist</strong><small>Shape the plan</small></a>
+    <a href="#/subagent-manager-1" class="map-card tone-blue"><img src="assets/shared/icons/subagent-manager.svg" alt=""><span class="map-num">08</span><strong>subagents</strong><small>Fan out safely</small></a>
+    <a href="#/background-monitor-1" class="map-card tone-sage"><img src="assets/shared/icons/background-monitor.svg" alt=""><span class="map-num">09</span><strong>background</strong><small>Keep jobs visible</small></a>
+    <a href="#/gh-footer-1" class="map-card tone-sage"><img src="assets/shared/icons/gh-footer.svg" alt=""><span class="map-num">10</span><strong>gh-footer</strong><small>Close the loop</small></a>
+  </nav>
+  <p class="map-footnote"><span>Use arrow keys to explore sequentially.</span><span>Press <kbd>Esc</kbd> for overview.</span></p>
+</section>
+
+<section id="act-1" class="pi-slide pi-intro pi-act" data-act-label="ACT I · SEE" aria-label="Act one: see the system">
+  <div>
+    <p class="act-count">ACT I / 01</p>
+    <h2 class="act-title">First, <em>see the system.</em></h2>
+    <p class="act-subtitle">Before you optimize an agent, make its pressure, pace, and routing choices visible.</p>
+    <div class="act-chapters"><span class="act-chip">context-usage</span><span class="act-chip">gauge</span><span class="act-chip">faster</span></div>
+  </div>
+</section>
+
+<!-- 1: banner-authentic hook -->
+<section data-ext="context-usage" data-chapter="01 / 10" class="pi-slide" id="context-usage-1">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <p class="pi-eyebrow cu-hero-eyebrow">pi extension</p>
+  <div class="cu-hero">
+    <div class="cu-hero-copy">
+      <div class="cu-hero-title pi-in"><h1>pi-context-usage<span class="pi-cursor"></span></h1></div>
+      <p class="pi-lead pi-in" style="--d:.12s">Dot-grid view of your context window.</p>
+      <p class="cu-hook pi-in" style="--d:.22s">See the whole budget.<br><span class="pi-amber">Zoom into what filled it.</span></p>
+      <div class="pi-install cu-hero-install pi-in" style="--d:.34s"><span class="p">$</span><span>pi install npm:pi-context-usage</span></div>
+    </div>
+    <div class="pi-icon-frame cu-icon pi-pop" style="--d:.18s">
+      <div class="pi-icon-shadow"></div>
+      <div class="pi-icon-plate"><img src="assets/context-usage/icon.svg" alt="pi-context-usage blue and amber dot-grid icon"></div>
+      <div class="pi-icon-brackets"><i></i><i></i><i></i><i></i></div>
+      <span class="cu-icon-scan" aria-hidden="true"></span>
+    </div>
+  </div>
+  <div class="cu-hero-ticker pi-in" style="--d:.46s">
+    <span><b>11 × 8</b> dot budget</span><i></i><span><b>/context</b> summary</span><i></i><span><b>/context details</b> inspect</span>
+  </div>
+</section>
+
+<!-- 2: the opaque-total problem -->
+<section data-ext="context-usage" class="pi-slide" id="context-usage-2">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <p class="pi-eyebrow pi-in">the pain</p>
+  <h2 class="pi-in" style="--d:.08s">A token total tells you <span class="pi-red">that</span> space is gone.<br>Not <em>what</em> took it.</h2>
+  <div class="cu-opaque-layout">
+    <div class="pi-window cu-opaque-window pi-in" style="--d:.2s">
+      <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">session context</span><span class="r">single total</span></div>
+      <div class="cu-opaque-body">
+        <div class="cu-opaque-number"><span class="cu-count" data-cu-count="31375">31.4k</span><small> / 200.0k</small></div>
+        <div class="cu-opaque-bar"><span></span></div>
+        <div class="cu-opaque-label">used <b>16%</b></div>
+        <div class="cu-question-cloud"><span>system prompt?</span><span>tool schemas?</span><span>large outputs?</span><span>old turns?</span></div>
+      </div>
+    </div>
+    <div class="cu-pain-copy pi-slide-r" style="--d:.34s">
+      <div class="cu-pain-mark">?</div>
+      <h3>You can see the edge of the window.</h3>
+      <p>Pi exposes one finite context budget. Without a breakdown, prompt instructions, active schemas, and conversation growth collapse into the same number.</p>
+      <div class="cu-pain-note"><span></span>Guesswork is the problem—not the total.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3: the budget at a glance -->
+<section data-ext="context-usage" class="pi-slide" id="context-usage-3">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="cu-split-head">
+    <div><p class="pi-eyebrow pi-in">one glance</p><h2 class="pi-in" style="--d:.08s">Fill the window. <span class="pi-accent">Keep five layers visible.</span></h2></div>
+    <span class="pi-chip pi-in" style="--d:.16s">11 columns × 8 rows</span>
+  </div>
+  <div class="cu-budget-stage">
+    <div class="pi-window cu-budget-window pi-in" style="--d:.22s">
+      <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">Context Usage</span><span class="r">documented sample</span></div>
+      <div class="cu-budget-body">
+        <div class="cu-budget-grid" id="cu-budget-grid" aria-label="88-cell proportional context grid"></div>
+        <div class="cu-budget-meter"><span id="cu-budget-used">0%</span><i></i><span>claude-sonnet-4-5 · 200.0k</span></div>
+      </div>
+    </div>
+    <div class="cu-budget-legend pi-in" style="--d:.32s">
+      <div class="cu-legend-head"><span>bucket</span><span>tokens</span><span>window</span></div>
+      <div class="cu-legend-row"><i class="cu-swatch s"></i><b>System Prompt</b><span>1.7k</span><em>1%</em></div>
+      <div class="cu-legend-row"><i class="cu-swatch t"></i><b>Tools</b><span>275</span><em>0%</em></div>
+      <div class="cu-legend-row is-grow"><i class="cu-swatch m"></i><b>Messages</b><span>29.4k</span><em>15%</em></div>
+      <div class="cu-legend-row"><i class="cu-swatch f"></i><b>Empty</b><span>152.2k</span><em>76%</em></div>
+      <div class="cu-legend-row"><i class="cu-swatch b"></i><b>Buffer</b><span>16.4k</span><em>8%</em></div>
+      <div class="cu-sample-note">Values follow the README’s concrete example. One dot is proportional—not exactly one token.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4: exact mechanism -->
+<section data-ext="context-usage" class="pi-slide" id="context-usage-4">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <p class="pi-eyebrow pi-in">under the dots</p>
+  <h2 class="pi-in" style="--d:.08s">Five buckets. <span class="pi-accent-2">Two measurement layers.</span></h2>
+  <div class="cu-flow">
+    <div class="cu-source-col pi-slide-l" style="--d:.2s">
+      <article class="cu-source measured"><span class="cu-tag measured">reported</span><h3>Context usage</h3><code>ctx.getContextUsage()</code><p>window + used tokens + percent</p></article>
+      <article class="cu-source estimated"><span class="cu-tag estimated">visible estimate</span><h3>System + tools</h3><code>chars ÷ 4</code><p>prompt text and active schemas</p></article>
+      <article class="cu-source reserved"><span class="cu-tag reserved">model budget</span><h3>Output buffer</h3><code>model.maxTokens</code><p>reserved for the next reply</p></article>
+    </div>
+    <div class="cu-flow-pipes" aria-hidden="true">
+      <svg viewBox="0 0 170 340" preserveAspectRatio="none"><path class="cu-pipe p1" d="M8 62H75C95 62 95 94 118 94H162"/><path class="cu-pipe p2" d="M8 170H80C100 170 100 176 120 176H162"/><path class="cu-pipe p3" d="M8 278H80C100 278 100 246 120 246H162"/></svg>
+    </div>
+    <div class="cu-bucket-stack pi-slide-r" style="--d:.4s">
+      <div class="cu-bucket s"><i></i><strong>System Prompt</strong><span>ceil(prompt.length / 4)</span></div>
+      <div class="cu-bucket t"><i></i><strong>Tools</strong><span>name + description + parameters</span></div>
+      <div class="cu-bucket m"><i></i><strong>Messages</strong><span>used − visible system − tools</span></div>
+      <div class="cu-bucket f"><i></i><strong>Empty</strong><span>window − used − buffer</span></div>
+      <div class="cu-bucket b"><i></i><strong>Buffer</strong><span>model.maxTokens</span></div>
+    </div>
+  </div>
+  <div class="cu-truth-line pi-fade" style="--d:.75s"><b>Important:</b> summary size and percent come from Pi’s usage API; the visible prompt and tool split is intentionally estimated.</div>
+</section>
+
+<!-- 5: zoom into the components -->
+<section data-ext="context-usage" class="pi-slide" id="context-usage-5">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="cu-split-head">
+    <div><p class="pi-eyebrow pi-in">zoom in</p><h2 class="pi-in" style="--d:.08s">Run <code>/context details</code>. <span class="pi-amber">Expand the evidence.</span></h2></div>
+    <div class="cu-keycap-row pi-in" style="--d:.16s"><kbd>↑↓</kbd><kbd>Enter</kbd><kbd>Tab</kbd><kbd>Esc</kbd></div>
+  </div>
+  <div class="cu-details-layout">
+    <div class="pi-window cu-details-window pi-in" style="--d:.22s">
+      <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">/context details</span><span class="r">90% overlay</span></div>
+      <div class="cu-details-term pi-term">
+        <div class="cu-details-summary"><b>Context Usage</b><span>31.4k / 200.0k tokens (16%)</span></div>
+        <div class="cu-detail-grid" id="cu-detail-grid" aria-hidden="true"></div>
+        <div class="cu-detail-tree">
+          <div class="cu-tree-row is-open is-focus" data-step="0"><span>▾</span><b>System Prompt</b><em>1.7k tokens est. · README sample</em></div>
+          <div class="cu-tree-row indent" data-step="1"><span>▸</span><b>&lt;tools&gt;</b><em>serialized prompt section</em></div>
+          <div class="cu-tree-row indent" data-step="2"><span>▸</span><b>Available Skills</b><em>skill rows exposed in prompt</em></div>
+          <div class="cu-tree-row indent" data-step="3"><span>▾</span><b>Rules</b><em>expand to read the text</em></div>
+          <div class="cu-tree-row deep" data-step="4">Visible rule text from the system prompt…</div>
+          <div class="cu-tree-row" data-step="5"><span>▾</span><b>Tools</b><em>275 tokens est. · README sample</em></div>
+          <div class="cu-tree-row indent" data-step="6"><span>▸</span><b>active tool</b><em>description + schema preview</em></div>
+          <div class="cu-tree-row" data-step="7"><span>▾</span><b>Conversation</b><em>29.4k derived · per-message drill-down</em></div>
+        </div>
+      </div>
+    </div>
+    <aside class="cu-details-aside pi-slide-r" style="--d:.38s">
+      <div class="pi-card cu-zoom-card"><span class="cu-step-number">01</span><h3>Prompt sections</h3><p>Inspect Introduction, Tools, Rules, Docs, Project Context, Skills, Working Directory, and more.</p></div>
+      <div class="pi-card cu-zoom-card"><span class="cu-step-number">02</span><h3>Active schemas</h3><p>Open each enabled tool to see its serialized parameter-schema preview.</p></div>
+      <div class="pi-card cu-zoom-card"><span class="cu-step-number">03</span><h3>Conversation</h3><p>Group messages into turns, include compaction summaries, and expand per-message estimates.</p></div>
+      <p class="cu-headless"><b>No UI?</b> The same command prints a plain-text dump.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- 6: practical benefit and epistemic limits -->
+<section data-ext="context-usage" class="pi-slide" id="context-usage-6">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <p class="pi-eyebrow pi-in">useful—not magical</p>
+  <h2 class="pi-in" style="--d:.08s">A map for deciding <span class="pi-accent">where to look.</span></h2>
+  <div class="cu-value-layout">
+    <div class="cu-value-list pi-in" style="--d:.2s">
+      <div class="cu-value-row"><span class="cu-check">1</span><div><h3>Spot a large baseline</h3><p>System prompt rows expose named sections and advertised skill overhead.</p></div></div>
+      <div class="cu-value-row"><span class="cu-check">2</span><div><h3>Find schema weight</h3><p>Active tool descriptions and JSON parameters are listed separately from prompt instructions.</p></div></div>
+      <div class="cu-value-row"><span class="cu-check">3</span><div><h3>Trace conversation growth</h3><p>Per-turn and cumulative estimates reveal which entries are heavy before the next request.</p></div></div>
+    </div>
+    <div class="pi-card cu-limit-card pi-slide-r" style="--d:.34s">
+      <div class="cu-limit-title"><span class="cu-limit-glyph">≈</span><h3>Know the boundary.</h3></div>
+      <div class="cu-limit-compare">
+        <div><span class="cu-mini-dot amber"></span><b>Measured / reported</b><p>Pi’s context usage gives the window, used total, and percent.</p></div>
+        <div><span class="cu-mini-dot blue"></span><b>Estimated / inspectable</b><p>Visible prompt, tool, and turn details use token heuristics.</p></div>
+      </div>
+      <div class="cu-cached-note"><b>Different totals are expected.</b> Provider-side scaffolding and cached context are not visible to the extension, so the cached prompt number is not directly comparable with the visible sum.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 7: verified install CTA -->
+<section data-ext="context-usage" class="pi-slide" id="context-usage-7">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="cu-cta">
+    <div class="cu-cta-icon pi-pop"><img src="assets/context-usage/icon.svg" alt="pi-context-usage icon"><span></span></div>
+    <p class="pi-eyebrow pi-in" style="--d:.12s">stop guessing at the grid</p>
+    <h2 class="pi-in" style="--d:.2s">Install once.<br><span class="pi-accent">See every layer.</span></h2>
+    <div class="pi-install cu-final-install pi-in" style="--d:.34s"><span class="p">$</span><span>pi install npm:pi-context-usage</span><span class="pi-cursor"></span></div>
+    <p class="cu-after pi-in" style="--d:.46s">Then, after you send a message:</p>
+    <div class="cu-command-row pi-in" style="--d:.54s"><code>/context</code><span>→</span><code>/context details</code></div>
+    <a class="cu-repo pi-in" style="--d:.64s" href="https://github.com/championswimmer/pi-context-usage">github.com/championswimmer/pi-context-usage</a>
+  </div>
+</section>
+<section data-ext="gauge" data-chapter="02 / 10" class="pi-slide gauge-hero-slide" id="gauge-1">
+  <div class="gauge-corner-glyph gauge-glyph-1" aria-hidden="true"></div>
+  <div class="gauge-hero-grid">
+    <div class="gauge-hero-copy">
+      <span class="pi-kicker"><span class="gauge-kicker-icon" aria-hidden="true">⚡</span> SHIPPED EXTENSION</span>
+      <img class="gauge-wordmark" src="assets/gauge/banner.svg" alt="pi-gauge">
+      <h1>See the wait.<br><span class="gauge-ink">Feel the stream.</span></h1>
+      <p class="gauge-lede">Live speed and first-token latency for Pi. Two readings from the reply you are watching—not another benchmark.</p>
+      <div class="gauge-install-pill"><code>pi install npm:pi-gauge</code><span>then /reload</span></div>
+      <div class="gauge-hero-tags" aria-label="Gauge modes">
+        <span><b class="gauge-blue-dot"></b>first token</span>
+        <span><b class="gauge-amber-dot"></b>tokens / sec</span>
+        <span><b class="gauge-ink-dot"></b>graph on demand</span>
+      </div>
+    </div>
+    <div class="gauge-hero-meter" aria-label="Gauge concept: TTFT and tokens per second shown separately">
+      <div class="gauge-orbit orbit-a"></div><div class="gauge-orbit orbit-b"></div>
+      <svg class="gauge-dial" viewBox="0 0 480 420" role="img" aria-label="Speedometer with amber streaming arc and blue first-token arc">
+        <defs>
+          <linearGradient id="gauge-grad-main" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#63b5ef"/><stop offset=".52" stop-color="#f1be58"/><stop offset="1" stop-color="#ff8b52"/></linearGradient>
+          <filter id="gauge-glow-main" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <circle cx="240" cy="228" r="150" fill="#0e1219" stroke="#ffffff12" stroke-width="1"/>
+        <path d="M116 282 A154 154 0 0 1 364 282" fill="none" stroke="#ffffff12" stroke-width="26" stroke-linecap="round"/>
+        <path class="gauge-dial-stream" d="M116 282 A154 154 0 0 1 364 282" fill="none" stroke="url(#gauge-grad-main)" stroke-width="26" stroke-linecap="round" pathLength="100"/>
+        <g class="gauge-ticks" stroke="#ffffff58"><path d="M103 282l-11 4"/><path d="M127 179l-8-8"/><path d="M240 96v-12"/><path d="M353 179l8-8"/><path d="M377 282l11 4"/></g>
+        <g class="gauge-needle"><path d="M240 228L342 163" stroke="#f1be58" stroke-width="5" stroke-linecap="round"/><circle cx="240" cy="228" r="13" fill="#f1be58"/></g>
+        <text x="240" y="278" text-anchor="middle" class="dial-unit">TOKENS / SEC</text>
+      </svg>
+      <div class="gauge-reading-card reading-ttft"><span>FIRST TOKEN</span><strong id="gauge-hero-ttft">—</strong><small>TTFT</small></div>
+      <div class="gauge-reading-card reading-speed"><span>STREAMING</span><strong id="gauge-hero-speed">—</strong><small>tokens / sec</small></div>
+      <div class="gauge-hero-caption"><span class="gauge-live-dot"></span> README example values · live pattern</div>
+    </div>
+  </div>
+</section>
+
+<section data-ext="gauge" class="pi-slide gauge-pain-slide" id="gauge-2">
+  <div class="gauge-section-head">
+    <span class="pi-kicker">THE PROBLEM</span>
+    <h2>“It feels slow” mixes <span class="pi-blue">two different waits.</span></h2>
+    <p>A reply can start slowly and stream quickly. Or start instantly, then crawl. One elapsed-time number hides the useful difference.</p>
+  </div>
+  <div class="gauge-pain-compare">
+    <article class="gauge-pain-card gauge-pain-wait">
+      <div class="gauge-card-label"><span class="gauge-phase-icon blue">01</span><b>Waiting for the first token</b></div>
+      <div class="gauge-wait-stage">
+        <span class="gauge-cursor-dot"></span>
+        <span class="gauge-wait-line l1"></span><span class="gauge-wait-line l2"></span><span class="gauge-wait-line l3"></span>
+        <div class="gauge-thinking"><i></i><i></i><i></i></div>
+      </div>
+      <div class="gauge-card-bottom"><span>before output</span><b class="pi-blue">TTFT</b></div>
+    </article>
+    <div class="gauge-versus">≠</div>
+    <article class="gauge-pain-card gauge-pain-flow">
+      <div class="gauge-card-label"><span class="gauge-phase-icon amber">02</span><b>How fast the answer arrives</b></div>
+      <div class="gauge-token-stage">
+        <span style="--i:0">The</span><span style="--i:1">reply</span><span style="--i:2">is</span><span style="--i:3">moving.</span>
+        <b class="gauge-block-cursor"></b>
+      </div>
+      <div class="gauge-card-bottom"><span>after the first token</span><b class="pi-amber">stream speed</b></div>
+    </article>
+  </div>
+  <div class="gauge-takeaway"><b>Gauge separates them.</b><span>So “slow” becomes a diagnosis, not a hunch.</span></div>
+</section>
+
+<section data-ext="gauge" class="pi-slide gauge-split-slide" id="gauge-3">
+  <div class="gauge-section-head compact">
+    <span class="pi-kicker">TWO READINGS, ONE REPLY</span>
+    <h2>Measure the silence.<br><span class="pi-amber">Then measure the flow.</span></h2>
+  </div>
+  <div class="gauge-metric-duo">
+    <article class="gauge-metric-panel metric-ttft">
+      <div class="gauge-metric-top"><span class="gauge-signal">WAIT</span><span>from turn start → first delta</span></div>
+      <div class="gauge-metric-display"><strong>TTFT</strong><span>time to first token</span></div>
+      <div class="gauge-mini-timeline"><i class="dot start"></i><b class="line-wait"></b><i class="dot first"></i><b class="line-quiet"></b></div>
+      <div class="gauge-metric-note"><span>captures</span><b>queue + provider latency</b></div>
+    </article>
+    <article class="gauge-metric-panel metric-stream">
+      <div class="gauge-metric-top"><span class="gauge-signal amber">FLOW</span><span>first delta → message end</span></div>
+      <div class="gauge-metric-display"><strong>t/s</strong><span>streaming throughput</span></div>
+      <div class="gauge-mini-bars" aria-hidden="true"><i style="--h:34%"></i><i style="--h:52%"></i><i style="--h:47%"></i><i style="--h:70%"></i><i style="--h:83%"></i><i style="--h:66%"></i><i style="--h:92%"></i><i style="--h:76%"></i><i style="--h:88%"></i></div>
+      <div class="gauge-metric-note"><span>also available</span><b>request-wide e2e speed</b></div>
+    </article>
+  </div>
+  <div class="gauge-bottom-rail"><code>/gauge</code><span>mode: <b>e2e</b> or <b>stream</b></span><i></i><span>status bar stays out of the prose</span></div>
+</section>
+
+<section data-ext="gauge" class="pi-slide gauge-timeline-slide" id="gauge-4">
+  <div class="gauge-section-head compact">
+    <span class="pi-kicker">HOW IT WORKS</span>
+    <h2>Listen to Pi’s events. <span class="pi-amber">Draw one tiny instrument.</span></h2>
+    <p>No provider dashboards, no copy/paste traces, and no change to the answer stream.</p>
+  </div>
+  <div class="gauge-event-map">
+    <div class="gauge-event-line"><i></i></div>
+    <article class="gauge-event ev-request"><span class="gauge-event-num">01</span><b>before_agent_start</b><small>start the clock</small><code>—</code></article>
+    <article class="gauge-event ev-first"><span class="gauge-event-num">02</span><b>first *_delta</b><small>record TTFT</small><code>⏱</code></article>
+    <article class="gauge-event ev-end"><span class="gauge-event-num">03</span><b>message_end</b><small>freeze the reading</small><code>⚡</code></article>
+    <div class="gauge-mode-handoff"><span>throughput denominator</span><strong><b>e2e</b> request start</strong><strong><b>stream</b> first token</strong></div>
+  </div>
+  <div class="gauge-source-strip">
+    <span><i class="gauge-live-dot"></i> live for the current turn</span>
+    <span>text, off, or <b>◖ ◕</b> sparkline widget</span>
+    <span>render throttled to 120ms</span>
+  </div>
+</section>
+
+<section data-ext="gauge" class="pi-slide gauge-demo-slide" id="gauge-5">
+  <div class="gauge-section-head compact">
+    <span class="pi-kicker">CONCRETE USAGE</span>
+    <h2>Run a command. <span class="pi-blue">Watch the reply become data.</span></h2>
+  </div>
+  <div class="gauge-terminal-demo" id="gauge-terminal-demo">
+    <div class="gauge-terminal-top"><span><i></i><i></i><i></i></span><b>pi · current session</b><button class="pi-replay-btn" type="button" id="gauge-demo-replay">Replay ↻</button></div>
+    <div class="gauge-terminal-body">
+      <div class="gauge-prompt"><span>pi</span><b>›</b> explain this repository</div>
+      <div class="gauge-demo-response" aria-label="Animated response text">
+        <p class="gauge-response-line line-1"><span class="gauge-agent">Pi</span> Reading the project boundaries</p>
+        <p class="gauge-response-line line-2"><span class="gauge-agent">Pi</span> and tracing the request path</p>
+        <p class="gauge-response-line line-3"><span class="gauge-agent">Pi</span> into the provider and back.</p>
+        <b class="gauge-response-cursor"></b>
+      </div>
+    </div>
+    <div class="gauge-statusbar"><span class="gauge-status-mode">gauge</span><span class="gauge-status-metric speed"><b>⚡</b> <i id="gauge-demo-speed">—</i> <em>t/s</em></span><span class="gauge-status-divider"></span><span class="gauge-status-metric"><b>⏱</b> <i id="gauge-demo-ttft">—</i><em>ms</em></span><span class="gauge-status-phase" id="gauge-demo-phase">waiting</span></div>
+    <div class="gauge-demo-command"><code>/gauge graph</code><span>session history, without leaving Pi · replay uses README example values</span></div>
+  </div>
+  <div class="gauge-demo-steps">
+    <span><b>1</b> install + <code>/reload</code></span><i></i><span><b>2</b> start a reply</span><i></i><span><b>3</b> read TTFT + speed in the status bar</span>
+  </div>
+</section>
+
+<section data-ext="gauge" class="pi-slide gauge-graph-slide" id="gauge-6">
+  <div class="gauge-graph-copy">
+    <span class="pi-kicker">ON DEMAND</span>
+    <h2><code>/gauge graph</code><br><span class="pi-amber">sees the pattern.</span></h2>
+    <p>Compare recent completed replies at a glance. Switch modes, spot the outlier, then keep working.</p>
+    <ul class="gauge-benefits">
+      <li><b>e2e</b><span>end-to-end average from request start</span></li>
+      <li><b>stream</b><span>speed excludes the first-token wait</span></li>
+      <li><b>TTFT</b><span>always shown alongside the graph</span></li>
+    </ul>
+  </div>
+  <div class="gauge-graph-window">
+    <div class="gauge-graph-title"><b>pi-gauge · recent turns</b><span>conceptual shape</span></div>
+    <div class="gauge-graph-tabs" role="group" aria-label="Graph display mode"><button class="active" type="button" aria-pressed="true">e2e</button><button type="button" aria-pressed="false">stream</button><button type="button" aria-pressed="false">tokens</button></div>
+    <div class="gauge-chart" aria-label="Conceptual session graph with varying bars; not benchmark measurements">
+      <span class="gauge-axis-label">faster →</span>
+      <div class="gauge-chart-grid"><i></i><i></i><i></i><i></i></div>
+      <div class="gauge-bars"><b style="--bar:48%"><em>01</em></b><b style="--bar:63%"><em>02</em></b><b style="--bar:54%"><em>03</em></b><b style="--bar:78%"><em>04</em></b><b style="--bar:88%"><em>05</em></b><b style="--bar:70%"><em>06</em></b><b class="current" style="--bar:82%"><em>07</em></b></div>
+    </div>
+    <div class="gauge-graph-summary"><span>no score. no leaderboard.</span><b>just your session</b></div>
+  </div>
+  <div class="gauge-limits">
+    <span>USEFUL CONTEXT, NOT CERTAINTY</span>
+    <p>Counts streamed usage when available; estimates token count from characters otherwise. Different providers/models can expose different usage timing and completion data.</p>
+  </div>
+</section>
+
+<section data-ext="gauge" class="pi-slide gauge-cta-slide" id="gauge-7">
+  <div class="gauge-cta-grid">
+    <div class="gauge-cta-copy">
+      <span class="pi-kicker">VERIFIED INSTALL</span>
+      <h2>Put a little<br><span class="pi-amber">instrument</span><br>in Pi.</h2>
+      <p>Live TTFT, selectable e2e/stream speed, a compact graph—available from the shipped npm package.</p>
+      <div class="gauge-install-command"><span>in Pi</span><code>pi install npm:pi-gauge</code><b>↵</b></div>
+      <div class="gauge-cta-next"><span><b>then</b> <code>/reload</code></span><span><b>optional</b> <code>/gauge settings</code></span></div>
+    </div>
+    <div class="gauge-cta-card">
+      <div class="gauge-cta-orbit"></div>
+      <img src="assets/gauge/icon.svg" alt="pi-gauge amber and blue speedometer icon">
+      <div class="gauge-package"><span>pi-gauge</span><b>0.3.2</b></div>
+      <div class="gauge-verified-row"><span>✓ npm package installed path</span><span>✓ commands: /gauge, settings, graph</span><span>✓ source README matches this deck</span></div>
+      <div class="gauge-cta-readout"><span>FIRST</span><b>wait</b><i></i><span>THEN</span><b>flow</b></div>
+    </div>
+  </div>
+  <div class="gauge-final-line"><span>Measure the reply you have.</span><strong>Not the benchmark you don’t.</strong></div>
+</section>
+
+<section data-ext="faster" data-chapter="03 / 10" class="pi-slide" id="faster-1">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="faster-hero">
+    <div class="faster-hero-mark pi-pop">
+      <img src="assets/faster/icon.svg" alt="pi-faster coral chevron icon">
+      <span class="faster-mark-shadow"></span>
+    </div>
+    <div class="faster-hero-copy">
+      <p class="pi-eyebrow pi-in">pi extension · provider priority tiers</p>
+      <h1 class="pi-in" style="--d:.12s">pi-faster<span class="pi-cursor"></span></h1>
+      <p class="faster-hero-lead pi-in" style="--d:.24s">One <b>/fast</b> toggle.<br>Four provider dialects.</p>
+      <div class="faster-hero-lane pi-in" style="--d:.42s">
+        <span class="faster-chevron-train" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>request</span><span class="faster-dot">·</span><span>eligible lane</span><span class="faster-dot">·</span><span>higher price</span>
+      </div>
+    </div>
+  </div>
+  <div class="pi-footer-tag"><span><span class="p">$</span> pi install npm:pi-faster</span><span>github.com/championswimmer/pi-faster</span></div>
+</section>
+
+<section data-ext="faster" class="pi-slide" id="faster-2">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="faster-kicker-row">
+    <p class="pi-eyebrow pi-in">the friction</p>
+    <p class="faster-side-note pi-in" style="--d:.1s">the control exists · the interface is fragmented</p>
+  </div>
+  <h2 class="pi-in" style="--d:.12s">Priority mode speaks <span class="pi-accent">four dialects.</span></h2>
+  <p class="pi-lead faster-width pi-in" style="--d:.25s">To use it yourself, every provider needs a different field—and it only applies to a subset of models.</p>
+  <div class="faster-dialects">
+    <article class="faster-dialect pi-slide-l" style="--d:.38s">
+      <span class="faster-index">01</span><div><b>Anthropic</b><code>speed: "fast"</code></div>
+    </article>
+    <article class="faster-dialect pi-slide-r" style="--d:.48s">
+      <span class="faster-index">02</span><div><b>OpenAI · Azure · Codex</b><code>service_tier: "priority"</code></div>
+    </article>
+    <article class="faster-dialect pi-slide-l" style="--d:.58s">
+      <span class="faster-index">03</span><div><b>Gemini API</b><code>config.serviceTier: "priority"</code></div>
+    </article>
+    <article class="faster-dialect pi-slide-r" style="--d:.68s">
+      <span class="faster-index">04</span><div><b>Vertex AI</b><code>X-Vertex-AI-LLM-Shared-Request-Type</code></div>
+    </article>
+  </div>
+  <div class="faster-friction-callout pi-in" style="--d:.9s">
+    <span class="faster-callout-caret">&gt;</span>
+    <span>Choose the model <b>and</b> know the provider rule—or leave the request alone.</span>
+  </div>
+</section>
+
+<section data-ext="faster" class="pi-slide" id="faster-3">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="faster-kicker-row">
+    <p class="pi-eyebrow pi-in">the insight</p>
+    <p class="faster-side-note pi-in" style="--d:.1s">allowlist first · first rule wins</p>
+  </div>
+  <h2 class="pi-in" style="--d:.12s">The toggle is broad.<br>The request change is <span class="pi-accent">not.</span></h2>
+  <div class="faster-eligibility">
+    <div class="faster-request-source pi-slide-l" style="--d:.35s">
+      <span class="pi-eyebrow">incoming request</span>
+      <div class="faster-request-code"><span>api</span><b>provider</b><span>model</span></div>
+    </div>
+    <div class="faster-gate pi-pop" style="--d:.55s">
+      <span class="faster-gate-top">fast-config.json</span>
+      <strong>eligible?</strong>
+      <span class="faster-gate-small">API + provider + model</span>
+    </div>
+    <div class="faster-outcomes">
+      <div class="faster-outcome faster-outcome-fast pi-slide-r" style="--d:.82s">
+        <span class="faster-outcome-label"><span class="faster-chevron-train"><i></i><i></i><i></i></span> MATCH</span>
+        <b>inject priority field</b>
+        <small>supported model lane</small>
+      </div>
+      <div class="faster-outcome faster-outcome-normal pi-slide-r" style="--d:1s">
+        <span class="faster-outcome-label">— NO MATCH</span>
+        <b>payload untouched</b>
+        <small>unsupported · Bedrock included</small>
+      </div>
+    </div>
+    <svg class="faster-gate-wires" viewBox="0 0 720 220" aria-hidden="true">
+      <path d="M0 110 H205" class="faster-wire-in"/>
+      <path d="M410 110 H545 Q575 110 575 80 V55 H720" class="faster-wire-fast"/>
+      <path d="M410 110 H545 Q575 110 575 140 V165 H720" class="faster-wire-normal"/>
+      <rect class="faster-gate-packet" x="18" y="104" width="12" height="12"/>
+    </svg>
+  </div>
+  <div class="faster-rule-note pi-in" style="--d:1.15s"><b>Safety property:</b> unknown models are never “best-effort” injected.</div>
+</section>
+
+<section data-ext="faster" class="pi-slide" id="faster-4">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="faster-kicker-row">
+    <p class="pi-eyebrow pi-in">the trade</p>
+    <p class="faster-side-note pi-in" style="--d:.1s">priority is a request option, not a latency promise</p>
+  </div>
+  <h2 class="pi-in" style="--d:.12s">Same work. A different <span class="pi-accent">service lane.</span></h2>
+  <div class="faster-lane-stage">
+    <div class="faster-lane-card faster-normal pi-slide-l" style="--d:.3s">
+      <div class="faster-lane-title"><span>STANDARD</span><b>normal lane</b></div>
+      <div class="faster-lane-track"><i data-lane="standard"></i><span class="faster-request-chip">request</span></div>
+      <dl><div><dt>rate</dt><dd>standard</dd></div><div><dt>request</dt><dd>unchanged</dd></div></dl>
+    </div>
+    <div class="faster-versus pi-pop" style="--d:.55s">vs</div>
+    <div class="faster-lane-card faster-priority pi-slide-r" style="--d:.4s">
+      <div class="faster-lane-title"><span><span class="faster-chevron-train"><i></i><i></i><i></i></span> ELIGIBLE</span><b>priority lane</b></div>
+      <div class="faster-lane-track"><i data-lane="priority"></i><span class="faster-request-chip">request</span></div>
+      <dl><div><dt>rate</dt><dd>higher price</dd></div><div><dt>request</dt><dd>priority fields</dd></div></dl>
+    </div>
+  </div>
+  <div class="faster-trade-note pi-in" style="--d:.9s">
+    <span class="faster-no-guarantee">NO SPEEDUP GUARANTEED</span>
+    <p>Priority may improve queueing or response time. Actual results depend on the provider, model, load, and account.</p>
+  </div>
+</section>
+
+<section data-ext="faster" class="pi-slide" id="faster-5">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="faster-kicker-row">
+    <p class="pi-eyebrow pi-in">inside the request</p>
+    <p class="faster-side-note pi-in" style="--d:.1s">copy-on-write · never overwrites your values</p>
+  </div>
+  <h2 class="pi-in" style="--d:.12s">Match, then make the <span class="pi-accent">smallest change.</span></h2>
+  <div class="faster-payload-flow">
+    <div class="faster-payload pi-slide-l" style="--d:.3s">
+      <div class="faster-payload-head"><span>before_provider_request</span><b>incoming</b></div>
+      <code><span class="faster-json-key">model</span>: <span class="faster-json-value">"gpt-5.1-codex"</span></code>
+      <code><span class="faster-json-key">messages</span>: [...]</code>
+      <code class="faster-json-muted">service_tier: absent</code>
+    </div>
+    <div class="faster-apply pi-pop" style="--d:.55s">
+      <span>applyFast()</span><b>+ set</b><small>only if absent / null</small>
+      <div class="faster-pulse-ring"></div>
+    </div>
+    <div class="faster-payload faster-payload-out pi-slide-r" style="--d:.8s">
+      <div class="faster-payload-head"><span>provider-native payload</span><b>outgoing</b></div>
+      <code><span class="faster-json-key">model</span>: <span class="faster-json-value">"gpt-5.1-codex"</span></code>
+      <code><span class="faster-json-key">messages</span>: [...]</code>
+      <code class="faster-json-inject">service_tier: "priority"</code>
+    </div>
+    <svg class="faster-payload-wire" viewBox="0 0 1200 140" aria-hidden="true">
+      <path d="M330 70 H505"/><path d="M665 70 H840"/>
+      <rect class="faster-wire-pixel" x="355" y="64" width="12" height="12"/>
+    </svg>
+  </div>
+  <div class="faster-ops pi-in" style="--d:1.05s"><span><b>set</b> absent only</span><span><b>append</b> unique beta</span><span><b>setHeader</b> no overwrite</span></div>
+</section>
+
+<section data-ext="faster" class="pi-slide" id="faster-6">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="faster-use-grid">
+    <div class="faster-use-copy">
+      <p class="pi-eyebrow pi-in">using it</p>
+      <h2 class="pi-in" style="--d:.12s">Turn it on.<br><span class="pi-accent">Keep the same flow.</span></h2>
+      <div class="faster-command-list">
+        <div class="pi-slide-l" style="--d:.3s"><code>/fast</code><span>toggle</span></div>
+        <div class="pi-slide-l" style="--d:.42s"><code>/fast on</code><span>enable</span></div>
+        <div class="pi-slide-l" style="--d:.54s"><code>/fast off</code><span>disable</span></div>
+        <div class="pi-slide-l" style="--d:.66s"><code>/fast status</code><span>report</span></div>
+      </div>
+      <p class="faster-save-note pi-in" style="--d:.82s">Off by default. Your choice is saved in <code>~/.pi/agent/pi-faster.json</code>.</p>
+    </div>
+    <div class="pi-window faster-live-term pi-slide-r" style="--d:.34s">
+      <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">pi</span></div>
+      <div class="pi-body pi-term faster-live-body">
+        <div class="faster-term-line"><span class="p">›</span> <span class="faster-type" data-text="/fast status"></span></div>
+        <div class="faster-term-out">Fast mode: off</div>
+        <div class="faster-term-line"><span class="p">›</span> <span class="faster-type" data-text="/fast on"></span></div>
+        <div class="faster-term-out">Fast mode is on. Requests will cost more.</div>
+        <div class="faster-term-line"><span class="p">›</span> <span class="pi-cursor"></span></div>
+      </div>
+      <div class="faster-live-footer"><span>claude-opus-5-5</span><b class="faster-fast-indicator"><span class="faster-chevron-train"><i></i><i></i></span> fast</b></div>
+    </div>
+  </div>
+  <div class="pi-footer-tag"><span><span class="p">$</span> pi install npm:pi-faster</span><span>pi-faster</span></div>
+</section>
+
+<section data-ext="faster" class="pi-slide" id="faster-7">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="faster-kicker-row">
+    <p class="pi-eyebrow pi-in">benefit & limits</p>
+    <p class="faster-side-note pi-in" style="--d:.1s">use the lane when it helps · fall back when it fails</p>
+  </div>
+  <h2 class="pi-in" style="--d:.12s">Fast by opt-in. <span class="pi-accent">Boring by default.</span></h2>
+  <div class="faster-limits-grid">
+    <article class="faster-price-card pi-pop" style="--d:.3s">
+      <span class="faster-card-label">PRICE</span><h3>Priority costs more.</h3>
+      <p>About 2× on OpenAI and Gemini. Premium rates on Anthropic.</p>
+      <small>Pi’s displayed cost may still show the standard rate.</small>
+    </article>
+    <article class="faster-cache-card pi-pop" style="--d:.44s">
+      <span class="faster-card-label">CACHE</span><h3>One warning for big contexts.</h3>
+      <p>Above 10k tokens, toggling can miss the prompt cache once.</p>
+      <small>The next request may be slower and costlier once.</small>
+    </article>
+  </div>
+  <div class="faster-cooldown pi-in" style="--d:.62s">
+    <div class="faster-cooldown-step"><span>request</span><b class="faster-status-danger">402 / 403 / 429 / 529</b></div>
+    <div class="faster-cooldown-line"><i></i></div>
+    <div class="faster-cooldown-step"><span>extension</span><b>fast: paused</b></div>
+    <div class="faster-cooldown-line"><i></i></div>
+    <div class="faster-cooldown-step"><span>10 MINUTES</span><b class="faster-status-normal">retry at standard speed</b></div>
+  </div>
+  <p class="faster-limit-footer pi-in" style="--d:.92s">Running <code>/fast</code> clears the pause. <span>During the pause, retries run at standard speed.</span></p>
+</section>
+
+<section data-ext="faster" class="pi-slide" id="faster-8">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="faster-cta">
+    <img class="pi-pop" src="assets/faster/icon.svg" alt="">
+    <p class="pi-eyebrow pi-in" style="--d:.2s">verified install</p>
+    <h2 class="pi-in" style="--d:.3s">Choose the priority lane<br>without learning every dialect.</h2>
+    <div class="pi-install pi-in" style="--d:.52s"><span class="p">$</span> pi install npm:pi-faster</div>
+    <p class="faster-cta-url pi-in" style="--d:.7s">github.com/championswimmer/pi-faster</p>
+    <div class="faster-cta-tags pi-in" style="--d:.84s"><span>Anthropic</span><span>OpenAI</span><span>Gemini</span><span>Vertex AI</span></div>
+    <p class="faster-cta-caveat pi-in" style="--d:1s">Eligible models only · higher price · no speedup guarantee</p>
+  </div>
+</section>
+
+<section id="act-2" class="pi-slide pi-intro pi-act" data-act-label="ACT II · FOCUS" aria-label="Act two: focus the context">
+  <div>
+    <p class="act-count">ACT II / 02</p>
+    <h2 class="act-title">Then, <em>spend context with intent.</em></h2>
+    <p class="act-subtitle">Keep useful history, measure what the cache remembers, and advertise only the skills this prompt needs.</p>
+    <div class="act-chapters"><span class="act-chip">context-prune</span><span class="act-chip">cache-graph</span><span class="act-chip">context-decisions</span></div>
+  </div>
+</section>
+
+<!-- Slide 1: banner-authentic title -->
+<section data-ext="context-prune" data-chapter="04 / 10" class="pi-slide" id="context-prune-1">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <p class="pi-eyebrow">pi extension</p>
+
+  <div class="cp-hero">
+    <div class="pi-icon-frame cp-hero-mark" aria-hidden="true">
+      <div class="pi-icon-shadow"></div>
+      <div class="pi-icon-plate cp-mark-plate">
+        <svg class="cp-mark-svg" viewBox="0 0 512 512" role="img" aria-label="pi-context-prune: coral payload collapsing into an olive summary">
+          <g class="cp-mark-grid" fill="none" stroke="currentColor" stroke-width="1">
+            <path d="M32 0V512M0 32H512M64 0V512M0 64H512M96 0V512M0 96H512M128 0V512M0 128H512M160 0V512M0 160H512M192 0V512M0 192H512M224 0V512M0 224H512M256 0V512M0 256H512M288 0V512M0 288H512M320 0V512M0 320H512M352 0V512M0 352H512M384 0V512M0 384H512M416 0V512M0 416H512M448 0V512M0 448H512M480 0V512M0 480H512"/>
+          </g>
+          <g shape-rendering="crispEdges">
+            <rect class="cp-mark-coral cp-mark-line cp-mark-line-a" x="88" y="88" width="336" height="24"/>
+            <rect class="cp-mark-coral cp-mark-line cp-mark-line-b" x="88" y="136" width="336" height="24"/>
+            <rect class="cp-mark-paper cp-mark-step-1" x="88" y="184" width="72" height="24"/>
+            <rect class="cp-mark-paper cp-mark-step-2" x="136" y="208" width="72" height="24"/>
+            <rect class="cp-mark-paper cp-mark-step-3" x="184" y="232" width="72" height="24"/>
+            <rect class="cp-mark-paper cp-mark-step-4" x="232" y="256" width="72" height="24"/>
+            <rect class="cp-mark-paper cp-mark-step-5" x="280" y="280" width="72" height="24"/>
+            <rect class="cp-mark-olive cp-mark-summary" x="328" y="232" width="96" height="96"/>
+            <rect class="cp-mark-coral cp-mark-line cp-mark-line-c" x="88" y="352" width="336" height="24"/>
+            <rect class="cp-mark-coral cp-mark-line cp-mark-line-d" x="88" y="400" width="336" height="24"/>
+          </g>
+        </svg>
+      </div>
+      <div class="pi-icon-brackets"><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <div class="cp-hero-copy">
+      <h1>pi-context-prune<span class="pi-cursor"></span></h1>
+      <p class="pi-lead">Prune old tool output. Keep the summary.</p>
+      <div class="pi-window cp-hero-terminal">
+        <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">future request context</span><span class="r">raw -&gt; compact</span></div>
+        <div class="pi-body cp-hero-flow">
+          <div class="cp-hero-stack">
+            <div><b>read</b><i></i><i></i></div>
+            <div><b>bash</b><i></i><i></i><i></i></div>
+            <div><b>grep</b><i></i><i></i></div>
+          </div>
+          <svg class="cp-hero-arrow" viewBox="0 0 88 48" aria-hidden="true">
+            <path class="cp-flow-dash" d="M4 24H68"/>
+            <path d="M57 12L72 24L57 36"/>
+            <circle class="cp-flow-dot" cx="8" cy="24" r="4"/>
+          </svg>
+          <div class="cp-hero-summary">
+            <span class="pi-badge olive">summary</span>
+            <p>What happened, why it matters, and refs to recover the originals.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pi-footer-tag"><span><span class="p">$</span> pi install npm:pi-context-prune</span><span>github.com/championswimmer/pi-context-prune</span></div>
+</section>
+
+<!-- Slide 2: the pain -->
+<section data-ext="context-prune" class="pi-slide" id="context-prune-2">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <p class="pi-eyebrow pi-in">the problem</p>
+  <h2 class="pi-in" style="--d:.08s">Your next prompt still carries <span class="pi-accent">yesterday's logs.</span></h2>
+  <p class="cp-pain-lead pi-in" style="--d:.16s">Completed tool results remain part of future LLM context—even when the model already used them.</p>
+
+  <div class="cp-pain-layout">
+    <div class="pi-window cp-pain-window pi-slide-l" style="--d:.24s">
+      <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">prompt N · assembled context</span><span class="r cp-coral-text">growing payload</span></div>
+      <div class="pi-body cp-payload-stage">
+        <div class="cp-request-head"><span>current user ask</span><b>keep this</b></div>
+        <div class="cp-payload cp-payload-old cp-payload-1"><span>read · source file</span><i></i><i></i><i></i></div>
+        <div class="cp-payload cp-payload-old cp-payload-2"><span>bash · test output</span><i></i><i></i><i></i><i></i></div>
+        <div class="cp-payload cp-payload-old cp-payload-3"><span>grep · match dump</span><i></i><i></i><i></i></div>
+        <div class="cp-payload cp-payload-old cp-payload-4"><span>bash · build log</span><i></i><i></i><i></i><i></i></div>
+        <div class="cp-payload cp-payload-current"><span>next prompt</span><i></i></div>
+      </div>
+    </div>
+
+    <div class="cp-pain-copy">
+      <div class="cp-pain-callout pi-in" style="--d:.38s"><span class="cp-pain-arrow">&lt;</span><div><h3>Repeated verbatim</h3><p>Old output consumes space before the new prompt even begins.</p></div></div>
+      <div class="cp-pain-callout pi-in" style="--d:.52s"><span class="cp-pain-arrow">+</span><div><h3>Less useful signal</h3><p>Resolved stack traces and match dumps compete with the task at hand.</p></div></div>
+      <div class="cp-pain-insight pi-in" style="--d:.68s">
+        <span>the model still needs the lesson</span>
+        <b>not every line</b>
+      </div>
+    </div>
+  </div>
+  <div class="pi-footer-tag"><span><span class="p">!</span> Context grows with every completed tool call</span><span>pi-context-prune</span></div>
+</section>
+
+<!-- Slide 3: exact history boundary -->
+<section data-ext="context-prune" class="pi-slide" id="context-prune-3">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <p class="pi-eyebrow pi-in">why this is safe</p>
+  <h2 class="pi-in" style="--d:.08s">Two views. <span class="pi-olive">One session history.</span></h2>
+  <div class="cp-boundary-layout">
+    <div class="pi-window cp-boundary-context pi-slide-l" style="--d:.22s">
+      <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">future request context</span><span class="r">can be compacted</span></div>
+      <div class="pi-body">
+        <div class="cp-boundary-mini"><span>user</span><i>latest request</i></div>
+        <div class="cp-boundary-mini"><span>assistant</span><i>summary with refs</i></div>
+        <div class="cp-boundary-mini cp-boundary-hidden"><span>ToolResult</span><i>verbose output omitted</i></div>
+        <div class="cp-boundary-legend"><span class="pi-badge olive">LLM sees this</span><p>Raw results are filtered only while Pi assembles the next request.</p></div>
+      </div>
+    </div>
+
+    <div class="cp-boundary-divider" aria-hidden="true">
+      <svg viewBox="0 0 92 300" role="img">
+        <path class="cp-boundary-line" d="M46 6V294"/>
+        <circle class="cp-boundary-node cp-boundary-node-1" cx="46" cy="86" r="8"/>
+        <circle class="cp-boundary-node cp-boundary-node-2" cx="46" cy="214" r="8"/>
+      </svg>
+      <span>context<br>event</span>
+    </div>
+
+    <div class="pi-window cp-boundary-session pi-slide-r" style="--d:.32s">
+      <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">session JSONL</span><span class="r cp-coral-text">never rewritten</span></div>
+      <div class="pi-body">
+        <div class="cp-json-row"><b>toolResult</b><span>original output retained</span></div>
+        <div class="cp-json-row"><b>context-prune-index</b><span>full record + short refs</span></div>
+        <div class="cp-json-row"><b>context-prune-summary</b><span>compact, recoverable view</span></div>
+        <div class="cp-boundary-legend"><span class="pi-badge coral">session keeps this</span><p>The extension appends index and summary entries; it does not delete or rewrite originals.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="pi-footer-tag"><span><span class="p">=</span> Pruning changes the next request, not the stored session</span><span>pi-context-prune</span></div>
+</section>
+
+<!-- Slide 4: animated real mechanism -->
+<section data-ext="context-prune" class="pi-slide" id="context-prune-4">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="cp-mech-head">
+    <div><p class="pi-eyebrow">how it works</p><h2>Collapse. Keep. <span class="pi-olive">Recover.</span></h2></div>
+    <button type="button" class="pi-replay-btn cp-replay" id="cp-mech-replay" aria-label="Replay context pruning animation">Replay sequence</button>
+  </div>
+
+  <div class="cp-mech-stage" id="cp-mech-stage" data-state="raw">
+    <div class="cp-mech-rail"><div class="cp-mech-progress" id="cp-mech-progress"></div></div>
+    <div class="pi-window cp-mech-panel cp-mech-raw">
+      <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">captured batch</span><span class="r">completed calls</span></div>
+      <div class="pi-body">
+        <div class="cp-mech-tool"><span>t1</span><b>read</b><i></i></div>
+        <div class="cp-mech-tool"><span>t2</span><b>bash</b><i></i></div>
+        <div class="cp-mech-tool"><span>t3</span><b>grep</b><i></i></div>
+      </div>
+    </div>
+
+    <div class="cp-mech-step cp-mech-step-1"><span>01</span><b>capture</b><i>turn_end</i></div>
+    <div class="cp-mech-step cp-mech-step-2"><span>02</span><b>summarize</b><i>smaller only</i></div>
+    <div class="cp-mech-step cp-mech-step-3"><span>03</span><b>filter</b><i>context event</i></div>
+
+    <div class="pi-window cp-mech-panel cp-mech-summary">
+      <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">future prompt</span><span class="r">compact summary</span></div>
+      <div class="pi-body">
+        <div class="cp-mech-summary-card">
+          <b>What Pi should remember</b>
+          <p>Read the auth flow, test failure points to token expiry, and matching session IDs live in four files.</p>
+          <footer><span>refs</span> <code>t1</code> <code>t2</code> <code>t3</code></footer>
+        </div>
+        <div class="cp-mech-query"><span>exact detail needed</span><code>context_tree_query({ toolCallIds: ["t2"] })</code></div>
+      </div>
+    </div>
+
+    <div class="cp-mech-index">
+      <span class="pi-badge coral">session index</span>
+      <div class="cp-mech-index-core"><b>originals intact</b><small>t1 · t2 · t3</small></div>
+    </div>
+  </div>
+  <div class="pi-footer-tag"><span><span class="p">&gt;</span> Summary replaces raw results only if the summary is smaller</span><span>pi-context-prune</span></div>
+</section>
+
+<!-- Slide 5: concrete use and exact recovery -->
+<section data-ext="context-prune" class="pi-slide" id="context-prune-5">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <p class="pi-eyebrow pi-in">using it</p>
+  <h2 class="pi-in" style="--d:.08s">The agent calls the tool. <span class="pi-accent">You keep the audit trail.</span></h2>
+
+  <div class="cp-terminal-story">
+    <div class="pi-window cp-usage-terminal pi-slide-l" style="--d:.2s">
+      <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">pi · agentic-auto</span><span class="r">default trigger</span></div>
+      <div class="pi-body pi-term">
+        <div class="cp-code-line"><span class="p">tool</span> context_prune()</div>
+        <div class="cp-code-output cp-code-step-1">Context prune running...<span class="cp-typing-caret"></span></div>
+        <div class="cp-code-output cp-code-step-2">Summarized related tool calls.</div>
+        <div class="cp-code-summary cp-code-step-3">
+          <b>Summarized tool refs: <code>t1</code>, <code>t2</code>, <code>t3</code></b>
+          <p>Use <code>context_tree_query</code> with these refs to retrieve the original full outputs.</p>
+        </div>
+        <div class="cp-code-line cp-code-step-4"><span class="p">tool</span> context_tree_query({ toolCallIds: ["t2"] })</div>
+      </div>
+    </div>
+
+    <svg class="cp-query-path" viewBox="0 0 84 220" aria-hidden="true"><path class="cp-query-path-line" d="M4 108H64Q78 108 78 126V174"/><path d="M70 164L78 178L84 164"/></svg>
+
+    <div class="pi-window cp-query-result pi-slide-r" style="--d:.46s">
+      <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">original from session index</span><span class="r cp-olive-text">recovered</span></div>
+      <div class="pi-body">
+        <pre>## toolRef: t2
+Tool: bash
+Args: {"command":"npm test"}
+Status: ERROR
+Turn: 6
+
+FAIL src/token.test.ts:42
+  Expected 200, received 401</pre>
+        <div class="cp-query-note"><span>full output</span><span>tool args</span><span>status</span><span>turn index</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cp-usage-choices pi-in" style="--d:.78s"><code>/pruner now</code><span>manual flush</span><code>/pruner tree</code><span>browse summaries + calls</span><code>/pruner settings</code><span>model, trigger, display</span></div>
+  <div class="pi-footer-tag"><span><span class="p">?</span> Short refs point back to original ToolResultMessages in this session</span><span>pi-context-prune</span></div>
+</section>
+
+<!-- Slide 6: benefit and limits -->
+<section data-ext="context-prune" class="pi-slide" id="context-prune-6">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <p class="pi-eyebrow pi-in">choose the boundary</p>
+  <h2 class="pi-in" style="--d:.08s">Compact when the work is <span class="pi-olive">actually done.</span></h2>
+  <div class="cp-policy-layout">
+    <div class="cp-policy-path pi-in" style="--d:.22s">
+      <div class="cp-policy-horizon"><span>more automatic</span><i></i><span>more controlled</span></div>
+      <div class="cp-policy-row cp-policy-featured"><code>agentic-auto</code><span>The model calls <code>context_prune</code> at a task boundary.</span><em class="pi-badge coral">default</em></div>
+      <div class="cp-policy-row"><code>agent-message</code><span>Batch until a final text-only reply.</span><em class="pi-badge olive">cache-friendly</em></div>
+      <div class="cp-policy-row"><code>on-demand</code><span>Flush only when you run <code>/pruner now</code>.</span><em class="pi-badge dim">manual</em></div>
+      <div class="cp-policy-row"><code>on-context-tag</code><span>Flush at <code>context_checkpoint</code>.</span><em class="pi-badge dim">pi-context</em></div>
+      <div class="cp-policy-row"><code>every-turn</code><span>Flush after each tool-using turn.</span><em class="pi-badge dim">debug</em></div>
+    </div>
+
+    <div class="cp-policy-notes">
+      <div class="pi-card cp-policy-note pi-slide-r" style="--d:.3s"><span class="pi-badge olive">benefit</span><h3>Lean future prompts</h3><p>Keep useful conclusions and short recovery refs in model context.</p></div>
+      <div class="pi-card cp-policy-note pi-slide-r" style="--d:.44s"><span class="pi-badge coral">trade-off</span><h3>Summaries cost a call</h3><p>Latency is paid at the trigger boundary. Pick a cheap, fast summarizer model if desired.</p></div>
+      <div class="pi-card cp-policy-note pi-slide-r" style="--d:.58s"><span class="pi-badge coral">guardrail</span><h3>Skip bad compression</h3><p>If the summary is not smaller, originals remain and the prune frontier advances.</p></div>
+    </div>
+  </div>
+  <div class="pi-footer-tag"><span><span class="p">~</span> Rewriting earlier context can reduce prompt-cache hits—batch thoughtfully</span><span>pi-context-prune</span></div>
+</section>
+
+<!-- Slide 7: verified CTA -->
+<section data-ext="context-prune" class="pi-slide" id="context-prune-7">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="cp-cta-mark" aria-hidden="true"><img src="assets/context-prune/icon.svg" alt=""></div>
+  <div class="cp-cta-copy">
+    <p class="pi-eyebrow pi-in">install</p>
+    <h2 class="pi-in" style="--d:.08s">Let long sessions <span class="pi-accent">shed the payload.</span></h2>
+    <p class="pi-lead pi-in" style="--d:.18s">Summarize completed tool work. Prune future context. Recover every original when the details matter.</p>
+    <div class="pi-install cp-cta-install pi-in" style="--d:.3s"><span class="p">$</span><code>pi install npm:pi-context-prune</code></div>
+    <div class="cp-cta-run pi-in" style="--d:.44s"><span>then</span><code>/pruner on</code><span>or try once</span><code>pi -e npm:pi-context-prune</code></div>
+    <div class="cp-cta-facts pi-in" style="--d:.56s"><span class="pi-badge olive">Pi 1.5.0+</span><span class="pi-badge coral">npm</span><span class="pi-badge dim">auto-loaded after install</span></div>
+  </div>
+  <div class="cp-cta-url pi-in" style="--d:.7s">github.com/championswimmer/pi-context-prune</div>
+  <div class="pi-footer-tag"><span><span class="p">&gt;</span> pi-context-prune</span><span>shorter context · complete history</span></div>
+</section>
+
+<!-- Slide 1: Banner-authentic title -->
+<section data-ext="cache-graph" data-chapter="05 / 10" class="pi-slide" id="cache-graph-1">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="pi-eyebrow">pi extension</div>
+  <div class="cg-title-layout">
+    <div class="pi-icon-frame cg-title-icon pi-pop">
+      <div class="pi-icon-shadow"></div>
+      <div class="pi-icon-plate"><img src="assets/cache-graph/icon.svg" alt="pi-cache-graph icon"></div>
+      <div class="pi-icon-brackets"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="cg-title-copy">
+      <div class="cg-kicker pi-in">PROMPT CACHE OBSERVABILITY</div>
+      <h1 class="pi-in" style="--d:.08s">pi-cache-graph<span class="pi-cursor"></span></h1>
+      <p class="pi-lead pi-in" style="--d:.18s">One cold turn tells you <em>what happened.</em><br><span class="pi-accent-2">The cumulative picture tells you what it means.</span></p>
+      <div class="pi-window cg-title-window pi-slide-r" style="--d:.32s">
+        <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">/cache graph · whole session timeline</span><span class="r">3 views</span></div>
+        <div class="cg-title-chart">
+          <div class="cg-mini-axis"><span>100%</span><span>50%</span><span>0%</span></div>
+          <div class="cg-mini-bars" aria-label="Illustrative cache-hit bars rising over a session">
+            <i style="--h:12%;--i:0"></i><i style="--h:35%;--i:1"></i><i style="--h:62%;--i:2"></i><i style="--h:76%;--i:3"></i><i style="--h:86%;--i:4"></i><i style="--h:91%;--i:5"></i><i class="cold" style="--h:18%;--i:6"></i><i style="--h:95%;--i:7"></i><i style="--h:97%;--i:8"></i>
+          </div>
+          <div class="cg-title-formula"><b>hit%</b> = cacheRead / full prompt</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pi-footer-tag"><span><span class="p">$</span> pi install npm:pi-cache-graph</span><span>github.com/championswimmer/pi-cache-graph</span></div>
+</section>
+
+<!-- Slide 2: Contrast a cold turn with the session aggregate -->
+<section data-ext="cache-graph" class="pi-slide" id="cache-graph-2">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="pi-eyebrow pi-fade">THE STORY IS NOT ONE TURN</div>
+  <h2 class="pi-in">A cold turn can be <span class="pi-accent">0%</span>.<br>The session can still be <span class="pi-accent-2">healthy.</span></h2>
+  <p class="pi-lead pi-in" style="--d:.12s">Per-turn spikes expose events. Cumulative hit rate exposes the overall cost of the timeline.</p>
+
+  <div class="cg-contrast-layout">
+    <article class="pi-window cg-turn-card pi-slide-l" style="--d:.25s">
+      <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">turn #4 · cache reset</span><span class="r">per-turn</span></div>
+      <div class="cg-turn-body">
+        <div class="cg-big-rate"><span class="cg-cold-rate">0.0%</span><small>cacheRead</small></div>
+        <div class="cg-token-stack" aria-label="Illustrative cold turn: cache write dominates">
+          <i class="cg-stack-input" style="--w:8%"></i><i class="cg-stack-write" style="--w:92%"></i>
+        </div>
+        <div class="cg-turn-detail"><span>fresh input</span><b>20</b><span>cacheWrite</span><b>900</b><span>cacheRead</span><b>0</b></div>
+      </div>
+    </article>
+
+    <div class="cg-bridge pi-pop" style="--d:.55s"><span>+</span><small>prior turns</small><span>→</span></div>
+
+    <article class="pi-window cg-session-card pi-slide-r" style="--d:.4s">
+      <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">turns 1–4 · running aggregate</span><span class="r">cumulative</span></div>
+      <div class="cg-session-body">
+        <div class="cg-big-rate"><span class="cg-good-rate">66.4%</span><small>aggregate hit%</small></div>
+        <div class="cg-session-line">
+          <svg viewBox="0 0 480 122" role="img" aria-label="Illustrative cumulative cache hit trend">
+            <path class="cg-gridline" d="M0 16H480M0 60H480M0 104H480"/>
+            <path class="cg-area" d="M4 100C90 58 126 30 174 24S270 16 326 25S420 44 476 44V104H4Z"/>
+            <path class="cg-line" d="M4 100C90 58 126 30 174 24S270 16 326 25S420 44 476 44"/>
+            <circle class="cg-line-dot" cx="476" cy="44" r="7"/>
+          </svg>
+          <div class="cg-line-labels"><span>T1</span><span>T2</span><span>T3</span><span>T4</span></div>
+        </div>
+      </div>
+    </article>
+  </div>
+  <div class="cg-example-note pi-in" style="--d:.75s"><span class="pi-badge amber">ILLUSTRATIVE SESSION</span> The event and the aggregate answer different questions — keep both visible.</div>
+</section>
+
+<!-- Slide 3: Why it exists -->
+<section data-ext="cache-graph" class="pi-slide" id="cache-graph-3">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="pi-eyebrow pi-fade">WHY IT EXISTS</div>
+  <h2 class="pi-in">Cache breaks are <span class="pi-accent">quiet.</span></h2>
+  <p class="pi-lead pi-in" style="--d:.12s">Pi can answer normally while an earlier context edit makes the provider re-write a long prompt prefix.</p>
+
+  <div class="cg-reset-stage">
+    <div class="cg-prefix-frame pi-slide-l" style="--d:.25s">
+      <div class="cg-frame-label"><span>BEFORE</span><b class="pi-accent-2">stable prefix</b></div>
+      <div class="cg-prefix-row">
+        <div class="cg-prefix-cell cg-cell-sys">system</div><div class="cg-prefix-cell cg-cell-tools">tools</div><div class="cg-prefix-cell cg-cell-history">history 1…8</div><div class="cg-prefix-cell cg-cell-new">new</div>
+      </div>
+      <div class="cg-prefix-caption">Tokens after the same prefix can arrive from cache.</div>
+    </div>
+
+    <div class="cg-break-mark pi-pop" style="--d:.62s"><i></i><span>EDIT</span><i></i></div>
+
+    <div class="cg-prefix-frame cg-prefix-broken pi-slide-r" style="--d:.45s">
+      <div class="cg-frame-label"><span>AFTER</span><b>prefix no longer matches</b></div>
+      <div class="cg-prefix-row">
+        <div class="cg-prefix-cell cg-cell-sys">system</div><div class="cg-prefix-cell cg-cell-edit">changed</div><div class="cg-prefix-cell cg-cell-rewrite">remaining prefix re-written</div><div class="cg-prefix-cell cg-cell-new">new</div>
+      </div>
+      <div class="cg-prefix-caption"><strong>No chat error.</strong> A different token mix appears in the next assistant usage record.</div>
+    </div>
+  </div>
+
+  <div class="cg-origin-note pi-in" style="--d:.78s">
+    <div class="cg-origin-icon" aria-hidden="true">PRUNE</div>
+    <div><strong>Built to make pruning measurable.</strong><br><span>Watch how <code>pi-context-prune</code> affects cache hits without guessing — then inspect the active branch separately from the whole tree.</span></div>
+  </div>
+</section>
+
+<!-- Slide 4: Canonical mechanism -->
+<section data-ext="cache-graph" class="pi-slide" id="cache-graph-4">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="pi-eyebrow pi-fade">HOW IT WORKS</div>
+  <h2 class="pi-in">Three usage fields. <span class="pi-accent">One honest denominator.</span></h2>
+  <p class="pi-lead pi-in" style="--d:.12s">It reads assistant-message usage already reported by Pi — no prompt inference, no extra model call.</p>
+
+  <div class="cg-pipeline">
+    <div class="cg-pipeline-source pi-slide-l" style="--d:.2s">
+      <div class="cg-stage-no">01</div>
+      <h3>assistant usage</h3>
+      <div class="cg-usage-lines"><span><i>input</i><b>fresh</b></span><span><i>cacheRead</i><b>served</b></span><span><i>cacheWrite</i><b>written</b></span></div>
+    </div>
+    <div class="cg-pipe-arrow pi-fade" style="--d:.42s">→</div>
+    <div class="cg-formula-core pi-pop" style="--d:.48s">
+      <div class="cg-stage-no">02</div>
+      <h3>canonical hit rate</h3>
+      <div class="cg-equation"><span class="pi-accent-2">cacheRead</span><i></i><span>input + cacheRead + <b>cacheWrite</b></span></div>
+      <div class="cg-formula-foot">full prompt sent in this turn</div>
+    </div>
+    <div class="cg-pipe-arrow pi-fade" style="--d:.68s">→</div>
+    <div class="cg-pipeline-out pi-slide-r" style="--d:.72s">
+      <div class="cg-stage-no">03</div>
+      <h3>inspect anywhere</h3>
+      <div class="cg-output-pills"><span>/cache graph</span><span>/cache stats</span><span>/cache export</span></div>
+    </div>
+  </div>
+
+  <div class="cg-provider-note pi-in" style="--d:.95s"><span class="pi-badge amber">ANTHROPIC-STYLE</span> <code>cacheWrite</code> stays separate from <code>input</code> and belongs in the denominator. <span class="cg-note-divider">//</span> <span class="pi-badge green">OPENAI-STYLE</span> <code>cacheWrite = 0</code>; the same formula still applies.</div>
+</section>
+
+<!-- Slide 5: The three graph lenses -->
+<section data-ext="cache-graph" class="pi-slide" id="cache-graph-5">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="cg-slide-head">
+    <div><div class="pi-eyebrow pi-fade">THE GRAPH</div><h2 class="pi-in">One overlay. <span class="pi-accent">Three lenses.</span></h2></div>
+    <button type="button" class="pi-replay-btn cg-replay" id="cache-graph-replay" title="Replay graph view sequence">↻ Replay</button>
+  </div>
+
+  <div class="cg-lens-shell pi-window pi-in" style="--d:.2s">
+    <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">Context Cache Graph — /root — <b id="cg-lens-title">Per-turn (%)</b></span><span class="r">←/→ agent · 1/2/3 view</span></div>
+    <div class="cg-lens-tabs" role="tablist" aria-label="Graph views">
+      <button class="cg-lens-tab" data-cg-lens="0" type="button"><kbd>1</kbd> Per-turn %</button>
+      <button class="cg-lens-tab" data-cg-lens="1" type="button"><kbd>2</kbd> Cumulative %</button>
+      <button class="cg-lens-tab is-active" data-cg-lens="2" type="button" aria-selected="true"><kbd>3</kbd> Cumulative total</button>
+    </div>
+    <div class="cg-lens-body">
+      <div class="cg-lens-panel" data-cg-panel="0">
+        <div class="cg-panel-copy"><span>ILLUSTRATIVE · SEE THE EVENT</span><h3>Per-turn (%)</h3><p>Find a cold start, reset, or suddenly weak hit rate in one turn.</p><div class="cg-panel-stat"><b>0%</b><span>the cold turn</span></div></div>
+        <div class="cg-chart-bars" aria-label="Illustrative per-turn cache hit chart"><i style="--h:18%"></i><i style="--h:72%"></i><i style="--h:88%"></i><i style="--h:92%"></i><i style="--h:8%" class="cold"></i><i style="--h:84%"></i><i style="--h:96%"></i></div>
+      </div>
+      <div class="cg-lens-panel" data-cg-panel="1">
+        <div class="cg-panel-copy"><span>ILLUSTRATIVE · SEE THE TREND</span><h3>Cumulative %</h3><p>Running cacheRead divided by the full prompt sent so far.</p><div class="cg-panel-stat"><b>74.8%</b><span>aggregate picture</span></div></div>
+        <div class="cg-cumulative-svg"><svg viewBox="0 0 620 260" role="img" aria-label="Illustrative cumulative percentage trend"><path class="cg-chart-grid" d="M0 30H620M0 90H620M0 150H620M0 210H620"/><path class="cg-cum-area" d="M6 236C85 150 120 92 182 78S270 64 335 72S430 88 614 62V238H6Z"/><path class="cg-cum-line" d="M6 236C85 150 120 92 182 78S270 64 335 72S430 88 614 62"/><circle cx="614" cy="62" r="7"/></svg><div class="cg-axis-end"><span>0%</span><span>100%</span></div></div>
+      </div>
+      <div class="cg-lens-panel is-active" data-cg-panel="2">
+        <div class="cg-panel-copy"><span>ILLUSTRATIVE · SEE THE VOLUME</span><h3>Cumulative total</h3><p>Stack input, cacheWrite, and cacheRead to see where tokens accumulated.</p><div class="cg-glyph-key"><span><b>▇</b> input</span><span><b>░</b> write</span><span><b>▒</b> read</span></div></div>
+        <div class="cg-volume-chart" aria-label="Illustrative cumulative token volume chart"><div class="cg-volume-row" style="--w:30%"><i class="in">▇</i><i class="wr">░░</i></div><div class="cg-volume-row" style="--w:43%"><i class="in">▇</i><i class="wr">░░</i><i class="rd">▒</i></div><div class="cg-volume-row" style="--w:57%"><i class="in">▇</i><i class="wr">░░</i><i class="rd">▒▒▒</i></div><div class="cg-volume-row" style="--w:70%"><i class="in">▇</i><i class="wr">░░</i><i class="rd">▒▒▒▒▒</i></div><div class="cg-volume-row" style="--w:100%"><i class="in">▇</i><i class="wr">░░</i><i class="rd">▒▒▒▒▒▒▒▒▒▒</i></div></div>
+      </div>
+    </div>
+    <div class="cg-lens-footer"><span>Active branch: totals + whole tree: totals</span><span class="pi-dim">v cycles · r refresh · ↑/↓ scroll · q/Esc close</span></div>
+  </div>
+</section>
+
+<!-- Slide 6: Stats and export in one concrete workflow -->
+<section data-ext="cache-graph" class="pi-slide" id="cache-graph-6">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="pi-eyebrow pi-fade">GRAPH → STATS → EXPORT</div>
+  <h2 class="pi-in">From “looks warm” to <span class="pi-accent-2">inspectable evidence.</span></h2>
+
+  <div class="cg-workflow">
+    <div class="cg-command-rail">
+      <article class="cg-command-card pi-slide-l" style="--d:.18s"><span class="cg-step">01</span><div><code>/cache graph</code><p>Compare active branch and whole tree. Switch registered subagents with <kbd>←</kbd> <kbd>→</kbd>.</p></div></article>
+      <article class="cg-command-card pi-slide-l" style="--d:.34s"><span class="cg-step">02</span><div><code>/cache stats</code><p>Open the scrollable per-message table with prompt, received, hit, write, and hit%.</p></div></article>
+      <article class="cg-command-card pi-slide-l" style="--d:.5s"><span class="cg-step">03</span><div><code>/cache export</code><p>Write the stats model to <code>&lt;session-name&gt;.csv</code> at the project root.</p></div></article>
+    </div>
+
+    <div class="pi-window cg-export-terminal pi-slide-r" style="--d:.35s">
+      <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">pi · project session</span><span class="r">interactive + export</span></div>
+      <div class="cg-export-body">
+        <div class="cg-terminal-command"><span class="p">›</span> <span class="cg-typed" data-cg-command="/cache stats">/cache stats</span><span class="cg-terminal-cursor"></span></div>
+        <div class="cg-stats-table" data-cg-reveal="stats">
+          <div class="cg-table-caption">Token/cache stats by assistant message <small>· illustrative rows</small></div>
+          <div class="cg-table-row head"><span># B</span><span>model</span><span>prompt</span><span>recv</span><span>hit</span><span>write</span><span>hit%</span></div>
+          <div class="cg-table-row"><span>38 *</span><span>claude-sonnet</span><span>46,520</span><span>1,204</span><span>44,900</span><span>1,600</span><b>96.5%</b></div>
+          <div class="cg-table-row"><span>39 *</span><span>claude-sonnet</span><span>47,310</span><span>986</span><span>45,780</span><span>1,510</span><b>96.8%</b></div>
+          <div class="cg-table-row cold"><span>40 *</span><span>claude-opus</span><span>49,220</span><span>842</span><span>0</span><span>48,900</span><b>0.0%</b></div>
+          <div class="cg-table-scope">Active branch + whole tree + delta</div>
+        </div>
+        <div class="cg-terminal-command cg-second-command" data-cg-reveal="export"><span class="p">›</span> <span class="cg-typed" data-cg-command="/cache export">/cache export</span></div>
+        <div class="cg-export-file" data-cg-reveal="file"><span class="cg-check">✓</span><div><b>session-name.csv</b><small>24 columns · summary + per-message rows</small></div><span class="cg-excel">CSV</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Slide 7: Benefit, limits, install -->
+<section data-ext="cache-graph" class="pi-slide" id="cache-graph-7">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="pi-eyebrow pi-fade">MAKE CACHE BEHAVIOR VISIBLE</div>
+  <h2 class="pi-in">Inspect the timeline.<br><span class="pi-accent">Tune with evidence.</span></h2>
+
+  <div class="cg-close-layout">
+    <div class="cg-benefit-panel pi-in" style="--d:.18s">
+      <h3>What it gives you</h3>
+      <div class="cg-benefit-line"><i></i><span>Per-turn events <b>and</b> cumulative impact</span></div>
+      <div class="cg-benefit-line"><i></i><span>Active-branch vs whole-tree totals</span></div>
+      <div class="cg-benefit-line"><i></i><span>Subagent graphs and refresh-on-demand</span></div>
+      <div class="cg-benefit-line"><i></i><span>Portable CSV for your own charts</span></div>
+    </div>
+
+    <div class="cg-limit-panel pi-in" style="--d:.34s">
+      <h3>Keep in mind</h3>
+      <p><b>Observability, not an optimizer.</b><br>Metrics cover assistant messages with provider-reported usage. Press <kbd>r</kbd> to refresh the snapshot; it does not auto-update or calculate API cost.</p>
+    </div>
+  </div>
+
+  <div class="cg-install-hero pi-in" style="--d:.52s">
+    <div><span class="cg-install-label">VERIFIED INSTALL COMMAND</span><div class="cg-install-command"><span class="p">$</span> pi install npm:pi-cache-graph<span class="pi-cursor"></span></div></div>
+    <div class="cg-install-url"><span>source</span><b>github.com/championswimmer/pi-cache-graph</b></div>
+  </div>
+  <div class="cg-final-tags pi-in" style="--d:.68s"><span class="pi-pill amber">/cache graph</span><span class="pi-pill green">/cache stats</span><span class="pi-pill">/cache export</span><span class="pi-pill">MIT</span></div>
+</section>
+
+<!-- Slide 1: Banner-native hook -->
+<section data-ext="context-decisions" data-chapter="06 / 10" class="pi-slide" id="context-decisions-1">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <p class="pi-eyebrow cd-hero-eyebrow">pi extension</p>
+  <div class="cd-hero-grid">
+    <div class="pi-icon-frame cd-hero-icon pi-pop">
+      <div class="pi-icon-shadow"></div>
+      <div class="pi-icon-plate"><img src="assets/context-decisions/icon.svg" alt="pi-context-decisions pixel icon"></div>
+      <div class="pi-icon-brackets"><i></i><i></i><i></i><i></i></div>
+      <span class="cd-spark cd-spark-a"></span><span class="cd-spark cd-spark-b"></span>
+    </div>
+    <div class="cd-hero-copy">
+      <h1 class="cd-hero-title pi-in">pi-context-decisions<span class="pi-cursor"></span></h1>
+      <p class="pi-lead cd-hero-lead pi-in" style="--d:.08s">Give Pi the right context for <span class="cd-amber-text">this task</span>.</p>
+      <div class="pi-window cd-hero-router pi-in" style="--d:.18s">
+        <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">task → relevance route → context</span><span class="r">additive</span></div>
+        <div class="pi-body cd-hero-flow">
+          <div class="cd-prompt-card cd-stage" data-stage="1"><span class="cd-card-kicker">now</span><b>Review validation<br>changes</b></div>
+          <div class="cd-route-arrow" aria-hidden="true"><i></i><b></b></div>
+          <div class="cd-decider cd-stage" data-stage="2"><span class="cd-model-pip"></span><b>decision<br>model</b><small>score metadata</small></div>
+          <div class="cd-route-arrow cd-route-arrow-amber" aria-hidden="true"><i></i><b></b></div>
+          <div class="cd-selection cd-stage" data-stage="3">
+            <div class="cd-selected"><span class="cd-check"></span>code-review</div>
+            <div class="cd-selected"><span class="cd-check"></span>test-edge-cases</div>
+            <div class="cd-skipped"><span class="cd-x"></span>release-notes</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pi-footer-tag"><span><span class="p">$</span> pi install npm:pi-context-decisions</span><span>github.com/championswimmer/pi-context-decisions</span></div>
+</section>
+
+<!-- Slide 2: The pain -->
+<section data-ext="context-decisions" class="pi-slide" id="context-decisions-2">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <p class="pi-eyebrow pi-in">the pain</p>
+  <h2 class="pi-in" style="--d:.08s">Your skill shelf grows.<br><span class="pi-accent">Every prompt sees it all.</span></h2>
+  <div class="cd-noise-layout">
+    <div class="pi-window cd-noise-window pi-slide-l" style="--d:.2s">
+      <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">Pi system skills section</span><span class="r">unfiltered</span></div>
+      <div class="pi-body cd-noise-body">
+        <div class="cd-shelf" aria-label="A crowded skill inventory">
+          <span>release-notes</span><span class="is-match">code-review</span><span>database</span><span>email-copy</span><span>ui-polish</span><span class="is-match">edge-cases</span><span>terraform</span><span>slides</span><span>on-call</span><span>changelog</span><span>a11y</span><span>k8s-debug</span><span>migrations</span><span>ci-repair</span><span>seo-audit</span><span>docs-style</span>
+        </div>
+        <div class="cd-context-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="cd-pain-arrow pi-fade" style="--d:.55s"><span>→</span><small>relevant signal<br>gets buried</small></div>
+    <div class="cd-focus-card pi-slide-r" style="--d:.34s">
+      <span class="cd-card-kicker">current prompt</span>
+      <p>“Review these validation changes for missing edge cases.”</p>
+      <div class="cd-focus-pick"><span class="cd-check"></span>code-review</div>
+      <div class="cd-focus-pick"><span class="cd-check"></span>test-edge-cases</div>
+      <div class="cd-focus-note">Two clear candidates among a lot of unrelated guidance.</div>
+    </div>
+  </div>
+  <p class="cd-bottom-thesis pi-in" style="--d:.72s">Useful skills should be <b>advertised when they fit</b>—not merely because they are installed.</p>
+  <div class="pi-footer-tag"><span><span class="p">◇</span> names · descriptions · locations</span><span>default: inventories below 8 stay unfiltered</span></div>
+</section>
+
+<!-- Slide 3: Why additive task-shift routing exists -->
+<section data-ext="context-decisions" class="pi-slide" id="context-decisions-3">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <p class="pi-eyebrow pi-in">why it exists</p>
+  <h2 class="pi-in" style="--d:.08s">Tasks shift. <span class="pi-accent">Context can grow with them.</span></h2>
+  <div class="cd-shift-track">
+    <div class="cd-shift-turn pi-in" style="--d:.22s">
+      <span class="cd-turn-no">TURN 01</span>
+      <div class="cd-turn-prompt">Review this diff.</div>
+      <div class="cd-addition"><span>+</span><b>code-review</b></div>
+      <div class="cd-addition"><span>+</span><b>test-edge-cases</b></div>
+    </div>
+    <div class="cd-shift-link pi-fade" style="--d:.55s"><i></i><span>task changes</span><i></i></div>
+    <div class="cd-shift-turn cd-shift-turn-next pi-in" style="--d:.62s">
+      <span class="cd-turn-no">TURN 08</span>
+      <div class="cd-turn-prompt">Prepare v6.0 release notes.</div>
+      <div class="cd-retained"><span>stays</span><b>code-review</b></div>
+      <div class="cd-retained"><span>stays</span><b>test-edge-cases</b></div>
+      <div class="cd-addition cd-addition-amber"><span>+</span><b>release-notes</b></div>
+      <div class="cd-addition cd-addition-amber"><span>+</span><b>changelog</b></div>
+    </div>
+  </div>
+  <div class="cd-branch-note pi-in" style="--d:1s"><span class="cd-branch-glyph">⌁</span><p><b>Additive on this branch.</b> New relevant skills join the native Pi skills section. Earlier choices are never retracted.</p></div>
+  <div class="pi-footer-tag"><span><span class="p">not</span> a separate agent or a sandbox</span><span>the coding model still chooses the action</span></div>
+</section>
+
+<!-- Slide 4: Concrete animated skill-routing mechanism -->
+<section data-ext="context-decisions" class="pi-slide" id="context-decisions-4" data-cd-motion="skills">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="cd-title-row"><div><p class="pi-eyebrow">how it works</p><h2>Score metadata. <span class="pi-accent">Route what fits.</span></h2></div><button class="pi-replay-btn cd-replay" type="button" aria-label="Replay the skill routing animation">↻ replay</button></div>
+  <div class="pi-window cd-pipeline pi-in" style="--d:.18s">
+    <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">before_agent_start · skill picker</span><span class="r cd-motion-status">scanning</span></div>
+    <div class="pi-body cd-pipeline-body">
+      <div class="cd-pipe-stage cd-pipe-input">
+        <span class="cd-pipe-label">01 · task</span>
+        <div class="cd-task-prompt">&gt; Review these validation changes.</div>
+        <span class="cd-pipe-label cd-label-spaced">candidate metadata</span>
+        <div class="cd-candidate">code-review</div><div class="cd-candidate">release-notes</div><div class="cd-candidate">ui-polish</div><div class="cd-candidate">test-edge-cases</div>
+      </div>
+      <svg class="cd-pipe-connector" viewBox="0 0 104 180" aria-hidden="true"><path d="M8 90H88"/><path d="m76 78 12 12-12 12"/><circle class="cd-packet" cx="18" cy="90" r="5"/></svg>
+      <div class="cd-pipe-stage cd-pipe-model">
+        <span class="cd-pipe-label">02 · decision model</span>
+        <div class="cd-model-core"><span></span><b>score</b><small>0–2 relevance rubric</small></div>
+        <div class="cd-score-line"><span>code-review</span><i style="--score:94%"></i><b>1.88</b></div>
+        <div class="cd-score-line"><span>test-edge-cases</span><i style="--score:82%"></i><b>1.64</b></div>
+        <div class="cd-threshold">threshold · 0.75 raw</div>
+      </div>
+      <svg class="cd-pipe-connector cd-connector-amber" viewBox="0 0 104 180" aria-hidden="true"><path d="M8 90H88"/><path d="m76 78 12 12-12 12"/><circle class="cd-packet" cx="18" cy="90" r="5"/></svg>
+      <div class="cd-pipe-stage cd-pipe-output">
+        <span class="cd-pipe-label">03 · advertised to Pi</span>
+        <div class="cd-native-section"><span class="cd-native-title">native skills section</span><div><span class="cd-check"></span>code-review</div><div><span class="cd-check"></span>test-edge-cases</div></div>
+        <div class="cd-output-foot">name + description + location<br><b>not the skill body</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="cd-mechanism-strip pi-in" style="--d:.42s"><span><b>50</b> candidates / shard max</span><span><b>12</b> new skills / round max</span><span><b>8s</b> whole-round timeout</span><span><b>fail closed</b> by default</span></div>
+  <div class="pi-footer-tag"><span><span class="p">&gt;</span> only unadvertised skills are normally scored</span><span>⌁ earlier branch additions remain</span></div>
+</section>
+
+<!-- Slide 5: Optional tool-availability route -->
+<section data-ext="context-decisions" class="pi-slide" id="context-decisions-5">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <p class="pi-eyebrow pi-in">separate, opt-in route</p>
+  <h2 class="pi-in" style="--d:.08s">Skills are advertised.<br><span class="cd-amber-text">Tools can be made available.</span></h2>
+  <div class="cd-tool-split">
+    <div class="pi-card cd-route-card cd-skill-route pi-slide-l" style="--d:.2s">
+      <div class="cd-route-card-head"><span class="cd-route-dot cd-route-dot-sky"></span><span>SKILLS</span><b>context</b></div>
+      <p>The picker selects skill metadata for Pi’s native skills section.</p>
+      <div class="cd-route-example"><code>code-review</code><span>→ advertised</span></div>
+      <small>It does not hide installed skills from explicit use or file reads.</small>
+    </div>
+    <div class="cd-center-badge pi-pop" style="--d:.42s"><span>independent<br>switches</span></div>
+    <div class="pi-card cd-route-card cd-tool-route pi-slide-r" style="--d:.3s">
+      <div class="cd-route-card-head"><span class="cd-route-dot cd-route-dot-amber"></span><span>TOOLS / MCP</span><b>availability</b></div>
+      <p>Opt-in filtering withholds direct declarations and checks calls through Pi’s tool pipeline.</p>
+      <div class="cd-route-example cd-route-example-amber"><code>mcp__github</code><span>→ available</span></div>
+      <small>Unavailable calls return an error. Discovery and server connections are unchanged.</small>
+    </div>
+  </div>
+  <div class="cd-not-sandbox pi-in" style="--d:.68s"><span class="cd-boundary-mark">!</span><p><b>Relevance routing, not a permissions sandbox.</b> It does not govern OS access, process isolation, credentials, discovery, or MCP connections.</p></div>
+  <div class="pi-footer-tag"><span><span class="p">Tools</span> tab · off by default</span><span>modes: tools · mcp / extension groups</span></div>
+</section>
+
+<!-- Slide 6: Verified usage and practical limits -->
+<section data-ext="context-decisions" class="pi-slide" id="context-decisions-6" data-cd-motion="terminal">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <p class="pi-eyebrow pi-in">use it in Pi</p>
+  <h2 class="pi-in" style="--d:.08s">One dialog. <span class="pi-accent">Then work normally.</span></h2>
+  <div class="cd-usage-layout">
+    <div class="pi-window cd-session pi-slide-l" style="--d:.2s">
+      <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">pi session</span><span class="r">fresh session</span></div>
+      <div class="pi-body cd-terminal-body" aria-label="Example Pi terminal session">
+        <div class="cd-term-line" data-cd-line="1"><span class="cd-term-prompt">❯</span> /decisions</div>
+        <div class="cd-term-line cd-term-menu" data-cd-line="2"><span class="cd-menu-on">Decision</span> · Decision model · <b>select provider</b></div>
+        <div class="cd-term-line" data-cd-line="3"><span class="cd-term-prompt">❯</span> /decisions status</div>
+        <div class="cd-term-line cd-term-ok" data-cd-line="4">Decision model configured <span>· skill routing on</span></div>
+        <div class="cd-term-line" data-cd-line="5"><span class="cd-term-prompt">❯</span> Prepare the release notes.</div>
+        <div class="cd-term-line cd-term-working" data-cd-line="6">Working <i></i>Deciding Context</div>
+      </div>
+    </div>
+    <div class="cd-usage-notes pi-slide-r" style="--d:.34s">
+      <div class="cd-usage-note"><span>01</span><div><h3>Choose a model</h3><p>Pi classifiers, TypeSafe, OpenAI, Gemini, or OpenRouter. No model is selected by default.</p></div></div>
+      <div class="cd-usage-note"><span>02</span><div><h3>Keep essentials pinned</h3><p>Global and project always-allowed lists bypass scoring; tool filtering remains independent.</p></div></div>
+      <div class="cd-usage-note"><span>03</span><div><h3>Know the trade-offs</h3><p>Metadata leaves Pi. Decisions add latency and may incur provider charges. Failed rounds add nothing.</p></div></div>
+    </div>
+  </div>
+  <div class="cd-save-strip pi-in" style="--d:.8s"><kbd>Tab</kbd> tabs <kbd>Enter</kbd> select <kbd>Space</kbd> toggle <kbd>Ctrl+S</kbd> save allowlists <kbd>Esc</kbd> close</div>
+  <div class="pi-footer-tag"><span><span class="p">&gt;</span> start a fresh session after setup</span><span>/decisions history · /decisions test · /decisions tools list</span></div>
+</section>
+
+<!-- Slide 7: Verified install CTA -->
+<section data-ext="context-decisions" class="pi-slide" id="context-decisions-7">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="cd-cta-center">
+    <div class="cd-cta-glyph pi-pop"><span></span><i></i><b></b></div>
+    <p class="pi-eyebrow pi-in" style="--d:.12s">route less noise into the next prompt</p>
+    <h2 class="pi-in" style="--d:.2s">Install once. Let <span class="cd-amber-text">task relevance</span> steer.</h2>
+    <div class="pi-install cd-install-command pi-in" style="--d:.32s"><span class="p">$</span><span>pi install npm:pi-context-decisions</span><i class="cd-command-cursor"></i></div>
+    <div class="cd-cta-steps">
+      <div class="pi-in" style="--d:.48s"><span>1</span><b>/decisions</b><small>open settings</small></div><em>→</em>
+      <div class="pi-in" style="--d:.58s"><span>2</span><b>Decision model</b><small>choose one</small></div><em>→</em>
+      <div class="pi-in" style="--d:.68s"><span>3</span><b>Fresh session</b><small>route your first task</small></div>
+    </div>
+    <div class="cd-requirements pi-in" style="--d:.82s"><span>Node 22.18+</span><span>Pi 1.1.0+</span><span>MIT</span></div>
+  </div>
+  <div class="pi-footer-tag"><span>github.com/championswimmer/pi-context-decisions</span><span>docs: skill picking · tool filtering · settings</span></div>
+</section>
+
+<section id="act-3" class="pi-slide pi-intro pi-act" data-act-label="ACT III · COORDINATE" aria-label="Act three: coordinate the work">
+  <div>
+    <p class="act-count">ACT III / 03</p>
+    <h2 class="act-title">Finally, <em>coordinate the work.</em></h2>
+    <p class="act-subtitle">Turn an agent session into a visible system: plan it, fan it out, watch it run, and bring the result back.</p>
+    <div class="act-chapters"><span class="act-chip">checklist</span><span class="act-chip">subagent-manager</span><span class="act-chip">background-monitor</span><span class="act-chip">gh-footer</span></div>
+  </div>
+</section>
+
+<!-- 1 · TITLE -->
+<section data-ext="checklist" data-chapter="07 / 10" class="pi-slide" id="checklist-1">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <p class="pi-eyebrow ck-hero-eye pi-fade">pi extension</p>
+  <div class="ck-hero-icon pi-pop" style="--d:.15s">
+    <div class="ck-icon-halo"></div>
+    <img src="assets/checklist/icon.svg" alt="pi-checklist pixel icon">
+  </div>
+  <div class="ck-hero-copy">
+    <h1 class="pi-in">pi-checklist<span class="pi-cursor ck-cur"></span></h1>
+    <p class="ck-tag pi-in" style="--d:.2s">A visible plan for long-running agent work.</p>
+    <div class="pi-window ck-hero-list pi-in" style="--d:.45s">
+      <div class="pi-bar"><i class="d"></i><i class="d"></i><i class="d"></i><span class="t">/checklist</span><span class="ck-count">1/4</span></div>
+      <div class="ck-hero-rows">
+        <div class="ck-row pi-in" style="--d:.7s"><i class="ck-g done"></i><span class="ck-id">k7q</span><b>Design schema</b><span class="ck-pill done">DONE</span></div>
+        <div class="ck-row pi-in" style="--d:.9s"><i class="ck-g prog"></i><span class="ck-id">m2x</span><b>Wire up store</b><span class="ck-pill prog">PROG</span></div>
+        <div class="ck-row pi-in" style="--d:1.1s"><i class="ck-g blck"></i><span class="ck-id">p9z</span><b>Add tests</b><span class="ck-pill blck">BLCK</span></div>
+        <div class="ck-row pi-in" style="--d:1.3s"><i class="ck-g plan"></i><span class="ck-id">r4d</span><b>Update docs</b><span class="ck-pill redy">REDY</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="pi-footer-tag"><span class="pi-in" style="--d:1.1s"><span class="p">$</span> pi install npm:pi-checklist</span><span class="pi-in" style="--d:1.2s">github.com/championswimmer/pi-checklist</span></div>
+</section>
+
+<!-- 2 · PAIN -->
+<section data-ext="checklist" class="pi-slide" id="checklist-2">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="ck-pain-copy">
+    <p class="pi-eyebrow pi-in">the problem</p>
+    <h2 class="pi-in" style="--d:.1s">A plan in context<br>does not stay in view.</h2>
+    <p class="pi-lead pi-in" style="--d:.3s">Tool calls, test output and edits keep moving it upward.</p>
+    <div class="ck-question pi-pop" style="--d:2.9s"><span>you</span> what is actually left?</div>
+  </div>
+  <div class="pi-window ck-pain-term pi-slide-r" style="--d:.2s">
+    <div class="pi-bar"><i class="d"></i><i class="d"></i><i class="d"></i><span class="t">agent session</span></div>
+    <div class="ck-scroll-port">
+      <div class="ck-scroll-log">
+        <div class="ck-old-plan"><p>plan</p><p>1  design schema</p><p>2  wire up store</p><p>3  add tests</p><p>4  update docs</p></div>
+        <p><span class="m">read</span> src/store.ts</p>
+        <p><span class="m">edit</span> src/store.ts  <span class="ok">+42 -7</span></p>
+        <p><span class="p">$</span> npm test</p>
+        <p class="err">3 failed</p>
+        <p><span class="m">read</span> test/store.test.ts</p>
+        <p><span class="m">edit</span> src/store.ts  <span class="ok">+9 -2</span></p>
+        <p><span class="p">$</span> npm test</p>
+        <p><span class="m">read</span> src/render.ts</p>
+        <p><span class="m">edit</span> src/render.ts  <span class="ok">+18 -4</span></p>
+        <p><span class="p">$</span> npm run build<span class="pi-cursor"></span></p>
+      </div>
+      <div class="ck-scroll-fade"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · INSIGHT -->
+<section data-ext="checklist" class="pi-slide" id="checklist-3">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <p class="pi-eyebrow pi-in">the idea</p>
+  <h2 class="pi-in" style="--d:.1s">Put the plan in the session,<br>not just in the conversation.</h2>
+  <div class="ck-insight-flow">
+    <div class="pi-window ck-flow-node pi-slide-l" style="--d:.35s">
+      <div class="pi-bar"><i class="d"></i><i class="d"></i><i class="d"></i><span class="t">agent</span></div>
+      <div class="pi-body ck-flow-body"><p class="p">create</p><p class="p">update</p><p class="m">read</p></div>
+    </div>
+    <div class="ck-flow-arrow pi-fade" style="--d:.8s"><span></span></div>
+    <div class="ck-session-core pi-pop" style="--d:.9s"><img src="assets/checklist/icon.svg" alt=""><b>session.jsonl</b><small>durable snapshot</small></div>
+    <div class="ck-flow-arrow pi-fade" style="--d:1.2s"><span></span></div>
+    <div class="pi-window ck-flow-node pi-slide-r" style="--d:1.15s">
+      <div class="pi-bar"><i class="d"></i><i class="d"></i><i class="d"></i><span class="t">you</span></div>
+      <div class="pi-body ck-flow-body ck-you-see"><p class="pi-accent">☑ 2/4</p><div class="ck-mini"><i class="ck-g sm done"></i><u style="--w:116px"></u></div><div class="ck-mini"><i class="ck-g sm prog"></i><u style="--w:88px"></u></div><div class="ck-mini"><i class="ck-g sm blck"></i><u style="--w:102px"></u></div></div>
+    </div>
+  </div>
+  <p class="ck-insight-note pi-fade" style="--d:1.6s">The agent and the TUI read the same session-scoped checklist.</p>
+</section>
+
+<!-- 4 · TOOLS / STATE -->
+<section data-ext="checklist" class="pi-slide" id="checklist-4">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <p class="pi-eyebrow pi-in">what it gives the agent</p>
+  <h2 class="pi-in" style="--d:.1s">Three tools. One honest list.</h2>
+  <div class="ck-tools-grid">
+    <div class="ck-tool-list">
+      <div class="ck-tool pi-slide-l" style="--d:.35s"><i class="ck-g lg plan"></i><div><code>checklist_create</code><p>Create, replace or append tasks.</p></div></div>
+      <div class="ck-tool pi-slide-l" style="--d:.55s"><i class="ck-g lg blck"></i><div><code>checklist_read</code><p>Read status, readiness and blockers.</p></div></div>
+      <div class="ck-tool pi-slide-l" style="--d:.75s"><i class="ck-g lg done"></i><div><code>checklist_update</code><p>Advance state or revise open tasks.</p></div></div>
+    </div>
+    <div class="pi-window ck-task-anatomy pi-slide-r" style="--d:.55s">
+      <div class="pi-bar"><i class="d"></i><i class="d"></i><i class="d"></i><span class="t">task p9z</span></div>
+      <div class="pi-body">
+        <div class="ck-anatomy-row pi-in" style="--d:.9s"><span>id</span><b class="ck-idbig">p9z</b><small>3 a–z / 0–9</small></div>
+        <div class="ck-anatomy-row pi-in" style="--d:1.05s"><span>title</span><strong>Add tests</strong></div>
+        <div class="ck-anatomy-row pi-in" style="--d:1.2s"><span>dependsOn</span><b class="ck-dep-id">m2x</b><small>must be done</small></div>
+        <div class="ck-state-machine pi-in" style="--d:1.35s"><em>planned</em><b>→</b><em class="ongoing">ongoing</em><b>→</b><em class="done">done</em><small>done is terminal</small></div>
+      </div>
+    </div>
+  </div>
+  <p class="ck-footnote pi-fade" style="--d:1.55s">A task may also be cancelled; cancelled → planned is allowed.</p>
+</section>
+
+<!-- 5 · DEPENDENCY MECHANISM -->
+<section data-ext="checklist" class="pi-slide" id="checklist-5">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <p class="pi-eyebrow pi-in">the dependency gate</p>
+  <h2 class="pi-in" style="--d:.1s">Finish the prerequisite.<br>The next task unlocks.</h2>
+  <div class="ck-dependency-demo" data-phase="blocked">
+    <div class="pi-window ck-dep-board">
+      <div class="pi-bar"><i class="d"></i><i class="d"></i><i class="d"></i><span class="t">/checklist</span><span class="ck-phase-label">blocked</span></div>
+      <div class="ck-dep-rows">
+        <div class="ck-dep-row"><i class="ck-g done"></i><span class="ck-id">k7q</span><b>Design schema</b><span class="ck-pill done">DONE</span></div>
+        <div class="ck-dep-row ck-prereq"><i class="ck-g prog"></i><span class="ck-id">m2x</span><b>Wire up store</b><span class="ck-pill prog">PROG</span></div>
+        <div class="ck-dep-connector"><span></span><b>depends on m2x</b></div>
+        <div class="ck-dep-row ck-dependent"><i class="ck-g blck"></i><span class="ck-id">p9z</span><b>Add tests</b><span class="ck-pill blck">BLCK</span></div>
+      </div>
+    </div>
+    <div class="pi-window ck-dep-terminal">
+      <div class="pi-bar"><i class="d"></i><i class="d"></i><i class="d"></i><span class="t">agent tools</span></div>
+      <div class="pi-body pi-term ck-terminal-lines">
+        <p><span class="p">›</span> checklist_update p9z → ongoing</p>
+        <p class="ck-rejected"><span class="err">blocked by [m2x]</span><br>cannot move planned → ongoing</p>
+        <p class="ck-complete-call"><span class="p">›</span> checklist_update m2x → done</p>
+        <p class="ck-complete-ok ok">m2x ongoing → done</p>
+        <p class="ck-ready-call"><span class="p">›</span> checklist_update p9z → ongoing</p>
+        <p class="ck-ready-ok ok">p9z planned → ongoing</p>
+      </div>
+    </div>
+  </div>
+  <div class="ck-gate-rule pi-fade" style="--d:.6s"><span>status change</span><b>only after every dependency is</b><strong>done</strong></div>
+</section>
+
+<!-- 6 · USAGE -->
+<section data-ext="checklist" class="pi-slide" id="checklist-6">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <p class="pi-eyebrow pi-in">using it</p>
+  <h2 class="pi-in" style="--d:.1s">Ask for a plan. Watch it tick off.</h2>
+  <div class="ck-usage-layout">
+    <div class="pi-window ck-usage-session pi-in" style="--d:.25s">
+      <div class="pi-bar"><i class="d"></i><i class="d"></i><i class="d"></i><span class="t">pi</span></div>
+      <div class="pi-body pi-term ck-usage-body">
+        <p class="ck-type u1"><span class="p">›</span> plan and implement the auth refactor</p>
+        <p class="u2"><b>checklist_create</b> <span class="m">4 tasks</span></p>
+        <p class="u3 m">0/4 done · 3 ready · 1 blocked</p>
+        <p class="u4"><b>checklist_update</b> <span class="m">k7q, m2x</span></p>
+        <p class="u5 m">1/4 done · 1 ongoing · 1 ready · 1 blocked</p>
+        <div class="ck-live-widget u6">
+          <p class="ck-widget-head"><span>☑ 1/4</span><i class="ck-g sm done"></i>1<i class="ck-g sm prog"></i>1<i class="ck-g sm plan"></i>1<i class="ck-g sm blck"></i>1</p>
+          <p><span class="ck-pill prog">PROG</span> m2x <b>Wire up store</b></p>
+          <p><span class="ck-pill redy">REDY</span> r4d <b>Update docs</b></p>
+          <p><span class="ck-pill blck">BLCK</span> p9z <b>Add tests</b> <em>← m2x</em></p>
+          <p><span class="ck-pill done">DONE</span> k7q <b>Design schema</b></p>
+        </div>
+      </div>
+    </div>
+    <div class="ck-command-stack">
+      <div class="ck-command pi-slide-r" style="--d:1.2s"><code>/checklist</code><p>open every task</p></div>
+      <div class="ck-command pi-slide-r" style="--d:1.4s"><code>/checklist add</code><p>add one by hand</p></div>
+      <div class="ck-command pi-slide-r" style="--d:1.6s"><code>/checklist settings</code><p>tune display + guidance</p></div>
+      <div class="ck-command pi-slide-r" style="--d:1.8s"><code>/checklist hide</code><p>clear the persistent view</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · BENEFIT / LIMITS -->
+<section data-ext="checklist" class="pi-slide" id="checklist-7">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <p class="pi-eyebrow pi-in">practical value</p>
+  <h2 class="pi-in" style="--d:.1s">Visible progress,<br>with useful guardrails.</h2>
+  <div class="ck-benefit-grid">
+    <div class="ck-benefit pi-in" style="--d:.35s"><span class="ck-benefit-icon">↻</span><h3>Session-durable</h3><p>Survives <code>/resume</code>, <code>/branch</code>, <code>/undo</code> and compaction.</p></div>
+    <div class="ck-benefit pi-in" style="--d:.5s"><span class="ck-number">10</span><h3>Tasks, bounded</h3><p>The live widget prioritizes and shows the top five; the dialog shows all.</p></div>
+    <div class="ck-benefit pi-in" style="--d:.65s"><span class="ck-number">3</span><h3>Subtasks per task</h3><p>Optional preview. Sibling-only dependencies keep the graph local.</p></div>
+  </div>
+  <div class="ck-display-strip pi-fade" style="--d:1s">
+    <span class="ck-strip-label">display</span>
+    <b>statusbar</b><b>widget-only</b><b>status-minimal</b><b>end-of-turn</b><b>hidden</b>
+  </div>
+  <p class="ck-limits pi-fade" style="--d:1.25s"><span>Limits:</span> a maximum of 10 tasks per session list; completed tasks are frozen. Create a new task to revise finished work.</p>
+</section>
+
+<!-- 8 · INSTALL -->
+<section data-ext="checklist" class="pi-slide" id="checklist-8">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="ck-install-layout">
+    <div class="ck-install-copy">
+      <p class="pi-eyebrow pi-in">install</p>
+      <h2 class="pi-in" style="--d:.1s">Give long-running work<br>a visible checklist<span class="pi-cursor ck-cur"></span></h2>
+      <div class="pi-install ck-install-line pi-in" style="--d:.35s"><span class="p">$</span><span>pi install npm:pi-checklist</span></div>
+      <p class="ck-git-alt pi-fade" style="--d:.8s"><span class="pi-dim">or</span> pi install git:github.com/championswimmer/pi-checklist</p>
+      <p class="ck-requires pi-fade" style="--d:1s">Requires Pi 1.5.0+ and Node.js 22.19.0+</p>
+      <div class="ck-install-tags">
+        <span class="pi-pill olive pi-pop" style="--d:1.15s">visible plan</span>
+        <span class="pi-pill blue pi-pop" style="--d:1.3s">dependency-aware</span>
+        <span class="pi-pill olive pi-pop" style="--d:1.45s">session-durable</span>
+      </div>
+    </div>
+    <div class="ck-install-art pi-pop" style="--d:.2s"><div class="ck-icon-halo"></div><img src="assets/checklist/icon.svg" alt="pi-checklist pixel icon"></div>
+  </div>
+  <div class="pi-footer-tag"><span><span class="p">☑</span> pi-checklist</span><span>github.com/championswimmer/pi-checklist</span></div>
+</section>
+
+<section data-ext="subagent-manager" data-chapter="08 / 10" class="pi-slide" id="subagent-manager-1">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="pi-eyebrow pi-fade">pi extension · parallel delegation</div>
+  <div class="sm-hero">
+    <div class="pi-icon-frame pi-float sm-hero-icon">
+      <div class="pi-icon-shadow"></div>
+      <div class="pi-icon-plate">
+        <img src="assets/subagent-manager/icon.svg" alt="pi-subagent-manager icon">
+      </div>
+      <div class="pi-icon-brackets"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="sm-hero-copy">
+      <h1 class="pi-in">pi-subagent-manager<span class="pi-cursor"></span></h1>
+      <p class="pi-lead pi-in" style="--d:.12s">Parallel subagents you can <span class="pi-accent-2">watch</span> and <span class="pi-accent">steer</span>.</p>
+      <div class="pi-window sm-hero-tree pi-in" style="--d:.24s">
+        <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">/agents tree</span><span class="r">3 active branches</span></div>
+        <div class="pi-body sm-tree-preview">
+          <div class="sm-preview-root"><span class="sm-node-dot blue"></span><b>main</b><small>keep working</small></div>
+          <div class="sm-preview-branches">
+            <div class="sm-preview-row"><i></i><span class="sm-node-dot amber"></span><b>coder</b><em>running</em><span class="sm-signal">steer → add tests</span></div>
+            <div class="sm-preview-row"><i></i><span class="sm-node-dot olive"></span><b>researcher</b><em>running</em></div>
+            <div class="sm-preview-row"><i></i><span class="sm-node-dot muted"></span><b>reviewer</b><em>done</em></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pi-footer-tag"><span><span class="p">$</span> pi install npm:pi-subagent-manager</span><span>github.com/championswimmer/pi-subagent-manager</span></div>
+</section>
+
+<section data-ext="subagent-manager" class="pi-slide" id="subagent-manager-2">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="pi-eyebrow pi-fade">the bottleneck</div>
+  <h2 class="pi-in">Independent work. <span class="pi-accent-2">One waiting line.</span></h2>
+  <p class="pi-lead pi-in" style="--d:.1s">When every helper is foreground work, research blocks coding, coding blocks review — and your main thread waits too.</p>
+  <div class="sm-pain-stage">
+    <div class="sm-queue-card pi-slide-l" style="--d:.2s">
+      <div class="sm-card-label"><span class="pi-badge red">serial</span><span>one turn at a time</span></div>
+      <div class="sm-queue-main"><span>main</span><b>waiting</b></div>
+      <div class="sm-serial-rail">
+        <div class="sm-job amber"><span>research</span><i></i></div>
+        <div class="sm-job blue"><span>implement</span><i></i></div>
+        <div class="sm-job coral"><span>review</span><i></i></div>
+      </div>
+      <div class="sm-queue-foot"><span class="sm-cursor-block"></span> next prompt is behind the active job</div>
+    </div>
+    <div class="sm-pain-arrow pi-pop" style="--d:.55s"><span>→</span><small>fan out</small></div>
+    <div class="sm-branch-card pi-slide-r" style="--d:.35s">
+      <div class="sm-card-label"><span class="pi-badge blue">async</span><span>main stays interactive</span></div>
+      <div class="sm-mini-tree">
+        <div class="sm-mini-root"><span>main</span><b>keep typing</b></div>
+        <div class="sm-mini-fork f1"><i></i><span>researcher</span><em>working</em></div>
+        <div class="sm-mini-fork f2"><i></i><span>coder</span><em>working</em></div>
+        <div class="sm-mini-fork f3"><i></i><span>reviewer</span><em>working</em></div>
+      </div>
+      <div class="sm-queue-foot ok">results return to the main agent</div>
+    </div>
+  </div>
+</section>
+
+<section data-ext="subagent-manager" class="pi-slide" id="subagent-manager-3">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="pi-eyebrow pi-fade">the async lifecycle</div>
+  <h2 class="pi-in">Spawn. Continue. <span class="pi-accent">Rejoin the branch.</span></h2>
+  <div class="sm-lifecycle">
+    <div class="sm-life-track" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="sm-life-card pi-pop" style="--d:.15s">
+      <div class="sm-step-no">01</div>
+      <div class="sm-life-icon spawn"><i></i><i></i><i></i></div>
+      <h3>Launch detached</h3>
+      <p>Spawn independent siblings with <code>wait: false</code>.</p>
+      <code class="sm-mini-code">agent_spawn(..., wait: false)</code>
+    </div>
+    <div class="sm-life-card pi-pop" style="--d:.35s">
+      <div class="sm-step-no">02</div>
+      <div class="sm-life-icon continue"><i></i><i></i><i></i></div>
+      <h3>Keep your turn</h3>
+      <p>The main conversation stays available while helpers work.</p>
+      <div class="sm-live-line"><span></span> input remains open</div>
+    </div>
+    <div class="sm-life-card pi-pop" style="--d:.55s">
+      <div class="sm-step-no">03</div>
+      <div class="sm-life-icon return"><i></i><i></i><i></i></div>
+      <h3>Inspect or steer</h3>
+      <p>Watch live, queue direction, wait for a result, or stop a subtree.</p>
+      <code class="sm-mini-code">agent_steer · agent_wait</code>
+    </div>
+  </div>
+  <div class="sm-lifecycle-note pi-in" style="--d:.75s"><span class="pi-badge dim">lifecycle</span> Completed, paused, failed, and stopped sessions remain readable — and can be resumed.</div>
+</section>
+
+<section data-ext="subagent-manager" class="pi-slide" id="subagent-manager-4">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="sm-demo-head">
+    <div>
+      <div class="pi-eyebrow pi-fade">watch the mechanism</div>
+      <h2 class="pi-in">Three branches. <span class="pi-accent-2">One live tree.</span></h2>
+    </div>
+    <button type="button" class="pi-replay-btn sm-replay" id="sm-replay-4">↺ replay</button>
+  </div>
+  <div class="sm-demo-grid">
+    <div class="pi-window sm-live-tree">
+      <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">/agents tree · /root</span><span class="r">refreshes live</span></div>
+      <div class="pi-body sm-graph-body">
+        <svg class="sm-tree-lines" viewBox="0 0 640 320" aria-hidden="true">
+          <path class="sm-tree-line" d="M126 160H230V58H286"/>
+          <path class="sm-tree-line" d="M126 160H286"/>
+          <path class="sm-tree-line" d="M126 160H230V262H286"/>
+          <path class="sm-flow-line line-a" d="M126 160H230V58H286"/>
+          <path class="sm-flow-line line-b" d="M126 160H286"/>
+          <path class="sm-flow-line line-c" d="M126 160H230V262H286"/>
+        </svg>
+        <div class="sm-graph-root"><span class="sm-node-dot blue"></span><b>/root</b><small>main agent</small></div>
+        <div class="sm-graph-agent a1" data-sm-stage="1"><span class="sm-node-dot amber"></span><div><b>coder</b><small>/root/fix-auth</small></div><em>running</em></div>
+        <div class="sm-graph-agent a2" data-sm-stage="2"><span class="sm-node-dot olive"></span><div><b>researcher</b><small>/root/retry-audit</small></div><em>running</em></div>
+        <div class="sm-graph-agent a3" data-sm-stage="3"><span class="sm-node-dot coral"></span><div><b>reviewer</b><small>/root/review-change</small></div><em>running</em></div>
+        <div class="sm-steer-flight" data-sm-stage="4"><b>steer</b><span>add tests</span><i>→</i></div>
+      </div>
+    </div>
+    <div class="pi-window sm-watcher">
+      <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">watch · coder</span><span class="r">Enter</span></div>
+      <div class="pi-body sm-watcher-body">
+        <div class="sm-watch-log"><span class="sm-watch-tag">read</span><span>src/auth/session.ts</span></div>
+        <div class="sm-watch-log"><span class="sm-watch-tag">edit</span><span>fix token expiry guard</span></div>
+        <div class="sm-watch-log sm-queued" data-sm-stage="5"><span class="sm-watch-tag steer">steer</span><span>queued: add tests</span></div>
+        <div class="sm-watch-log sm-queued" data-sm-stage="6"><span class="sm-watch-tag ok">state</span><span>resumed with direction</span></div>
+        <div class="sm-steer-input"><span>Steer</span><b data-sm-stage="4">add tests</b><kbd>Enter</kbd></div>
+        <div class="sm-watch-keys"><span><kbd>i</kbd> actions</span><span><kbd>Esc</kbd> tree</span><span><kbd>Ctrl+Q</kbd> main</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="sm-demo-caption pi-in" style="--d:.25s">Nested descendants stay in the same retained tree. Select a path, watch it, steer it, then return to main.</div>
+</section>
+
+<section data-ext="subagent-manager" class="pi-slide" id="subagent-manager-5">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="pi-eyebrow pi-fade">choose what the child knows</div>
+  <h2 class="pi-in"><span class="pi-accent-2">Fork</span> the conversation. Or start <span class="pi-accent">fresh</span>.</h2>
+  <div class="sm-context-grid">
+    <div class="sm-context-card fork pi-slide-l" style="--d:.15s">
+      <div class="sm-context-head"><span class="pi-badge blue">fork:</span><h3>Lexical snapshot</h3></div>
+      <div class="sm-context-viz">
+        <div class="sm-parent-stack"><span>messages</span><span>shell output</span><span>custom messages</span></div>
+        <div class="sm-context-arrow"><i></i><b>frozen at spawn</b></div>
+        <div class="sm-child-stack blue"><span>/root/fix-auth</span><b>has the handoff</b></div>
+      </div>
+      <p>Use it when the task depends on what you have already discussed.</p>
+      <code>/agents fork:coder fix the failing auth test</code>
+    </div>
+    <div class="sm-context-vs pi-pop" style="--d:.35s">VS</div>
+    <div class="sm-context-card fresh pi-slide-r" style="--d:.25s">
+      <div class="sm-context-head"><span class="pi-badge amber">fresh:</span><h3>Independent root</h3></div>
+      <div class="sm-context-viz">
+        <div class="sm-parent-stack muted"><span>/root history</span><span>not inherited</span><span>no parent turns</span></div>
+        <div class="sm-context-arrow amber"><i></i><b>clean start</b></div>
+        <div class="sm-child-stack amber"><span>/investigate</span><b>task-only context</b></div>
+      </div>
+      <p>Use it for a task that needs no conversation history.</p>
+      <code>/agents fresh:researcher audit retry handling</code>
+    </div>
+  </div>
+  <div class="sm-context-note pi-in" style="--d:.7s"><b>Frozen, not synced.</b> Later parent turns do not change the forked child’s snapshot.</div>
+</section>
+
+<section data-ext="subagent-manager" class="pi-slide" id="subagent-manager-6">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="pi-eyebrow pi-fade">practical use</div>
+  <h2 class="pi-in">Ask in plain language. <span class="pi-accent">Or pick the branch yourself.</span></h2>
+  <div class="sm-use-grid">
+    <div class="sm-terminal-col">
+      <div class="pi-window sm-command-win pi-slide-l" style="--d:.15s">
+        <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">main session</span><span class="r">detached helpers</span></div>
+        <div class="pi-body sm-command-body">
+          <div class="sm-command-label">plain language</div>
+          <div class="sm-typed-line" id="sm-typed-prompt" data-sm-text="Have a reviewer check my last commit while a researcher looks up how this repo handles retries."><span class="p">› </span><span data-sm-typed></span><span class="pi-cursor"></span></div>
+          <div class="sm-command-label direct">direct command</div>
+          <div class="sm-direct-command"><span class="p">$</span> /agents fork:coder fix the failing auth test</div>
+          <div class="sm-command-result"><span>✓</span> Agents widget appears above the input</div>
+        </div>
+      </div>
+      <div class="sm-action-strip pi-in" style="--d:.55s">
+        <span><code>/agents tree</code> watch</span><span><code>Enter</code> steer</span><span><code>i</code> actions</span><span><code>Ctrl+Q</code> main</span>
+      </div>
+      <div class="sm-practical-note pi-in" style="--d:.65s"><span class="pi-badge green">practical</span> Agents share your working directory and OS permissions. Tool policies are not a sandbox.</div>
+    </div>
+    <div class="sm-roles pi-slide-r" style="--d:.25s">
+      <div class="sm-role-title"><span>six bundled roles</span><small>model, tools and instructions can change</small></div>
+      <div class="sm-role-row"><i class="blue"></i><b>architect</b><span>plans &amp; coordination</span></div>
+      <div class="sm-role-row"><i class="amber"></i><b>coder</b><span>implementation &amp; debugging</span></div>
+      <div class="sm-role-row"><i class="olive"></i><b>researcher</b><span>codebase &amp; web research</span></div>
+      <div class="sm-role-row"><i class="coral"></i><b>reviewer</b><span>correctness &amp; security</span></div>
+      <div class="sm-role-row"><i class="green"></i><b>tasker</b><span>small jobs &amp; quick lookups</span></div>
+      <div class="sm-role-row"><i class="blue"></i><b>writer</b><span>drafting &amp; editing prose</span></div>
+      <div class="sm-role-footer"><code>/agents types</code><span>configure roles or add your own</span></div>
+    </div>
+  </div>
+</section>
+
+<section data-ext="subagent-manager" class="pi-slide" id="subagent-manager-7">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="pi-eyebrow pi-fade">install</div>
+  <div class="sm-finale">
+    <div class="sm-finale-mark pi-pop"><span class="sm-finale-trunk"></span><i></i><i></i><i></i></div>
+    <h2 class="pi-in" style="--d:.12s">Keep the main thread moving.</h2>
+    <p class="pi-lead pi-in" style="--d:.22s">Fan out independent work, see every branch, and steer before a wrong turn becomes a finished answer.</p>
+    <div class="sm-install-command pi-pop" style="--d:.38s"><span>$</span><code>pi install npm:pi-subagent-manager</code><i class="pi-cursor"></i></div>
+    <div class="sm-install-meta pi-in" style="--d:.55s"><span class="pi-badge blue">Pi 0.99.2+</span><span>github.com/championswimmer/pi-subagent-manager</span></div>
+    <div class="sm-final-limits pi-in" style="--d:.68s"><span class="pi-badge dim">before you fan out</span><p>Don’t run multiple subagent extensions together — they clash on <code>/agents</code>.</p></div>
+  </div>
+</section>
+
+<!-- Slide 1: hook -->
+<section data-ext="background-monitor" data-chapter="09 / 10" class="pi-slide" id="background-monitor-1">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="pi-eyebrow">pi extension · keep Pi moving</div>
+  <div class="bm-hero-grid">
+    <div class="pi-icon-frame pi-float bm-hero-icon">
+      <div class="pi-icon-shadow"></div>
+      <div class="pi-icon-brackets"><i></i><i></i><i></i><i></i></div>
+      <div class="pi-icon-plate">
+        <img src="assets/background-monitor/icon.svg" alt="pi-background-monitor icon">
+      </div>
+    </div>
+
+    <div class="bm-hero-main">
+      <h1>pi-background-monitor<span class="pi-cursor"></span></h1>
+      <p class="pi-lead bm-hero-lead">Long jobs keep running. Pi only comes back for a matching line.</p>
+
+      <div class="pi-window bm-hero-terminal">
+        <div class="pi-bar">
+          <span class="d"></span><span class="d"></span><span class="d"></span>
+          <span class="t">private tmux · build</span>
+          <span class="r bm-live-dot">live journal</span>
+        </div>
+        <div class="pi-body bm-hero-trace">
+          <div class="bm-trace-line"><span class="bm-ts">02:41:03</span><span>compiling src/broker.ts</span><b>quiet</b></div>
+          <div class="bm-trace-line"><span class="bm-ts">02:41:04</span><span>emitting dist/index.js</span><b>quiet</b></div>
+          <div class="bm-trace-line is-match"><span class="bm-ts">02:41:08</span><span>error: database connection failed</span><b>MATCH</b></div>
+          <div class="bm-hero-alert pi-in" style="--d:.55s">
+            <span class="pi-badge red">wake</span>
+            <div><strong>One matching alert delivered</strong><span>metadata only · inspect the retained log next</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pi-footer-tag">
+    <span><span class="p">$</span> pi install npm:pi-background-monitor</span>
+    <span>detach the work · not the signal</span>
+  </div>
+</section>
+
+<!-- Slide 2: pain -->
+<section data-ext="background-monitor" class="pi-slide" id="background-monitor-2">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="pi-eyebrow pi-fade">the cost of long-running work</div>
+  <h2 class="pi-in">Foreground waits block. Polling turns noise into turns.</h2>
+  <p class="pi-lead bm-pain-lead pi-in" style="--d:.12s">The command is simple. The attention model around it is not.</p>
+
+  <div class="bm-pain-grid">
+    <article class="bm-pain-card pi-slide-l" style="--d:.24s">
+      <div class="bm-card-head"><span class="pi-badge red">BLOCKING</span><h3>Wait in the foreground</h3></div>
+      <div class="bm-fake-command"><span class="p">$</span> npm run build &amp;&amp; npm test</div>
+      <div class="bm-progress"><i></i><span>command still owns the turn</span></div>
+      <div class="bm-lock-line"><span>⌁</span><p>Other prompts and parallel edits sit behind the slow job.</p></div>
+    </article>
+
+    <article class="bm-pain-card pi-slide-r" style="--d:.34s">
+      <div class="bm-card-head"><span class="pi-badge amber">POLLING</span><h3>Check the tail again</h3></div>
+      <div class="bm-poll-stack">
+        <div><code>sleep 10; tail</code><span>compiling…</span><em>routine</em></div>
+        <div><code>sleep 10; tail</code><span>heartbeat ok</span><em>routine</em></div>
+        <div><code>sleep 10; tail</code><span>watching files</span><em>routine</em></div>
+      </div>
+      <div class="bm-lock-line amber"><span>↻</span><p>Repeated inspection spends model attention on unchanged state.</p></div>
+    </article>
+  </div>
+
+  <div class="bm-solution-line pi-in" style="--d:.65s">
+    <span class="pi-badge olive">instead</span>
+    <strong>Run detached. Retain bounded logs. Match completed lines or an exit event.</strong>
+    <span class="bm-solution-arrow">→</span>
+  </div>
+</section>
+
+<!-- Slide 3: mechanics -->
+<section data-ext="background-monitor" class="pi-slide" id="background-monitor-3">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="pi-eyebrow pi-fade">how it works</div>
+  <h2 class="pi-in">A bounded pipeline from command to signal.</h2>
+  <p class="pi-lead bm-how-lead pi-in" style="--d:.1s">bgmon separates process ownership, retained output, and notification delivery.</p>
+
+  <div class="bm-pipeline">
+    <article class="bm-stage bm-stage-command pi-pop" style="--d:.18s">
+      <span class="bm-stage-no">01</span><span class="bm-stage-icon">›_</span>
+      <h3>Start</h3><p><code>bgmon_start</code> launches Bash in an owned private tmux server.</p>
+      <div class="bm-stage-chip">returns monitorId · logRef · attach</div>
+    </article>
+    <span class="bm-pipe-arrow" aria-hidden="true">→</span>
+    <article class="bm-stage bm-stage-journal pi-pop" style="--d:.34s">
+      <span class="bm-stage-no">02</span><span class="bm-stage-icon">▥</span>
+      <h3>Capture</h3><p>Output lands in a bounded, rotating journal with visible gaps.</p>
+      <div class="bm-stage-chip">8 × 1 MiB per source</div>
+    </article>
+    <span class="bm-pipe-arrow" aria-hidden="true">→</span>
+    <article class="bm-stage bm-stage-watch pi-pop" style="--d:.5s">
+      <span class="bm-stage-no">03</span><span class="bm-stage-icon">⌕</span>
+      <h3>Watch</h3><p><code>contains</code>, <code>regex</code>, <code>any</code>, or <code>exit</code> filters completed lines and states.</p>
+      <div class="bm-stage-chip">from: now · retained</div>
+    </article>
+    <span class="bm-pipe-arrow" aria-hidden="true">→</span>
+    <article class="bm-stage bm-stage-deliver pi-pop" style="--d:.66s">
+      <span class="bm-stage-no">04</span><span class="bm-stage-icon">!</span>
+      <h3>Deliver</h3><p><code>ui</code>, <code>nextTurn</code>, or <code>wake</code> emits a bounded notification.</p>
+      <div class="bm-stage-chip">metadata, not matching output</div>
+    </article>
+  </div>
+
+  <div class="bm-mechanic-note pi-in" style="--d:.84s">
+    <span>After an alert</span>
+    <code>bgmon_inspect(id, after)</code>
+    <strong>page the retained log; there is no server-side grep.</strong>
+  </div>
+</section>
+
+<!-- Slide 4: concrete usage / animation -->
+<section data-ext="background-monitor" class="pi-slide" id="background-monitor-4">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="bm-demo-header">
+    <div>
+      <div class="pi-eyebrow">concrete usage · build watch</div>
+      <h2>Routine lines stay quiet. One line creates one alert.</h2>
+    </div>
+    <button type="button" class="pi-replay-btn bm-replay" id="bm-demo-replay" aria-label="Replay log match animation">↺ Replay</button>
+  </div>
+
+  <div class="bm-demo-grid">
+    <div class="pi-window bm-demo-left">
+      <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">tool call</span><span class="r">build</span></div>
+      <div class="pi-body bm-demo-tools">
+        <div class="bm-tool-call"><span>1</span><div><code>bgmon_start</code><p>command: “npm run build”</p></div><b>running</b></div>
+        <div class="bm-watch-config">
+          <span>watch</span><code>kind: regex</code><code>pattern: error|failed</code><code>flags: i</code><code>from: retained</code><code>delivery: wake</code>
+        </div>
+        <div class="bm-tool-call"><span>2</span><div><code>bgmon_watch</code><p>match a line, emit metadata</p></div><b class="bm-armed" id="bm-watch-state">armed</b></div>
+        <div class="bm-mini-vital">
+          <div><span>delivery</span><strong>wake</strong></div>
+          <div><span>once</span><strong>true</strong></div>
+          <div><span>alerts</span><strong id="bm-alert-count">0</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pi-window bm-demo-stream">
+      <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">journal · regex /error|failed/i</span><span class="r" id="bm-seq">seq #104</span></div>
+      <div class="pi-body bm-stream-body">
+        <div class="bm-stream-status"><span>COMPLETED LINES</span><span id="bm-line-count">0 scanned</span></div>
+        <div class="bm-live-lines" id="bm-live-lines" aria-live="polite"></div>
+        <div class="bm-delivery-card" id="bm-delivery-card">
+          <div class="bm-delivery-label"><span class="pi-badge dim" id="bm-delivery-badge">WAITING</span><span id="bm-delivery-copy">unmatched lines remain silent</span></div>
+          <code id="bm-delivery-json">{"delivery":"wake","status":"listening"}</code>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bm-demo-cadence">
+    <svg viewBox="0 0 860 54" aria-hidden="true">
+      <path class="bm-cadence-base" d="M0 31H860"/>
+      <path class="bm-cadence-trace" id="bm-cadence-trace" d="M0 31H860"/>
+    </svg>
+    <span id="bm-cadence-label">routine output → no delivery</span>
+  </div>
+</section>
+
+<!-- Slide 5: persistence boundary -->
+<section data-ext="background-monitor" class="pi-slide" id="background-monitor-5">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="pi-eyebrow pi-fade">the important boundary</div>
+  <h2 class="pi-in">The job can survive Pi. The live watch cannot.</h2>
+  <p class="pi-lead bm-boundary-lead pi-in" style="--d:.1s">Shutdown detaches the controller; it does not mean automatic recovery on the next launch.</p>
+
+  <div class="bm-boundary-grid">
+    <div class="bm-boundary-lane bm-survives pi-slide-l" style="--d:.22s">
+      <div class="bm-lane-head"><span class="pi-badge green">NORMALLY SURVIVES</span><h3>Private tmux process</h3></div>
+      <div class="bm-process-rail"><span>Pi</span><i class="bm-cut"></i><strong>shutdown</strong><i></i><b>tmux job continues</b></div>
+      <ul>
+        <li>The owned job keeps running in its private server.</li>
+        <li>Journal pages and a saved <code>logRef</code> can still be read later.</li>
+      </ul>
+    </div>
+
+    <div class="bm-boundary-lane bm-ends pi-slide-r" style="--d:.36s">
+      <div class="bm-lane-head"><span class="pi-badge red">SESSION-ONLY</span><h3>Controller, watches &amp; wake-ups</h3></div>
+      <div class="bm-process-rail"><span>Pi</span><i class="bm-cut"></i><strong>shutdown</strong><i class="bm-dashed"></i><b>not resumed</b></div>
+      <ul>
+        <li>Reopening Pi does <em>not</em> reconnect controllers or resume watches.</li>
+        <li>Offline output is not matched and no automatic orphan adoption occurs.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="bm-save-strip pi-in" style="--d:.62s">
+    <span class="bm-save-icon">↓</span><div><strong>Save the start result if recovery may matter.</strong><p><code>attach</code> is for manual tmux access. <code>logRef</code> is for session-owned historical inspection—not controller recovery.</p></div>
+  </div>
+</section>
+
+<!-- Slide 6: benefit and limits -->
+<section data-ext="background-monitor" class="pi-slide" id="background-monitor-6">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="pi-eyebrow pi-fade">practical benefit · explicit limits</div>
+  <h2 class="pi-in">Built for useful handoff, not an exactly-once promise.</h2>
+
+  <div class="bm-benefit-grid">
+    <article class="bm-benefit pi-pop" style="--d:.18s"><span>01</span><h3>Keep the session useful</h3><p>Builds, test suites, servers and <code>tail -f</code> run away from the foreground turn.</p></article>
+    <article class="bm-benefit pi-pop" style="--d:.3s"><span>02</span><h3>Interrupt on a condition</h3><p>Line and terminal-state watches replace repeated “is it done yet?” inspection.</p></article>
+    <article class="bm-benefit pi-pop" style="--d:.42s"><span>03</span><h3>Inspect later</h3><p>Page retained output, or open the read-only <code>/bgmon</code> viewer.</p></article>
+  </div>
+
+  <div class="bm-limits-panel pi-in" style="--d:.56s">
+    <div class="bm-limits-title"><span class="pi-badge amber">KNOW THE EDGES</span><strong>Bounded and best effort</strong></div>
+    <div class="bm-limit-list">
+      <div><b>!</b><span>Rotation, capture failure, slow readers and long lines can create gaps.</span></div>
+      <div><b>!</b><span><code>wake</code> can start a turn when idle; delivery is best effort and observation is not guaranteed.</span></div>
+      <div><b>!</b><span>Commands run with your privileges and may contain secrets or prompt injection in output.</span></div>
+      <div><b>!</b><span>Stopping can leave detached descendants; inspect with care and clean up explicitly.</span></div>
+    </div>
+  </div>
+
+  <div class="bm-defaults-row pi-in" style="--d:.72s">
+    <span><strong>8</strong> running</span><i></i><span><strong>16</strong> retained</span><i></i><span><strong>1–64</strong> configurable</span><i></i><span><strong>16 KiB / 200</strong> lines per inspect page</span>
+  </div>
+</section>
+
+<!-- Slide 7: CTA -->
+<section data-ext="background-monitor" class="pi-slide" id="background-monitor-7">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="pi-eyebrow">install · verified package path</div>
+  <div class="bm-cta-grid">
+    <div class="bm-cta-copy">
+      <h1>Start the build.<br><span>Keep the conversation moving.</span></h1>
+      <p class="pi-lead">Install the shipped extension, reload Pi, and ask for the behavior you want.</p>
+      <div class="pi-install bm-cta-install"><span class="p">$</span><code>pi install npm:pi-background-monitor</code><span class="pi-cursor"></span></div>
+      <div class="bm-requirements"><span>Pi 1.5.0+</span><span>Node.js 22+</span><span>Bash + tmux 3.2+</span><span>Linux / macOS</span></div>
+    </div>
+
+    <div class="pi-window bm-cta-prompt">
+      <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">one useful prompt</span><span class="r">copy → ask</span></div>
+      <div class="pi-body">
+        <p>“Run <code>npm run build</code> in the background. Wake me if output matches <code>error|failed</code>, and keep the log for me to inspect.”</p>
+        <div class="bm-prompt-result"><span class="pi-badge olive">Pi translates</span><div><code>bgmon_start</code><b>+</b><code>bgmon_watch</code><b>+</b><code>bgmon_inspect</code></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bm-cta-bottom">
+    <div class="bm-reload-note"><span>after install</span><strong>Reload Pi</strong><em>A full restart is recommended when upgrading an older loaded extension.</em></div>
+    <div class="bm-repo">github.com/championswimmer/pi-background-monitor</div>
+  </div>
+
+  <div class="pi-footer-tag"><span><span class="p">$</span> /bgmon list</span><span>pi-background-monitor</span></div>
+</section>
+
+<!-- PR glyphs are namespaced and live inside the chapter. -->
+<section data-ext="gh-footer" data-chapter="10 / 10" class="pi-slide" id="gh-footer-1">
+  <svg width="0" height="0" class="ghf-defs" aria-hidden="true">
+    <defs>
+      <symbol id="gh-footer-pr-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5.5" r="2.2"/><circle cx="6" cy="18.5" r="2.2"/><circle cx="18" cy="18.5" r="2.2"/><path d="M6 7.8v8.4M18 16.2V9.5a3 3 0 0 0-3-3h-3.5M13.8 3.8 11.2 6.5l2.6 2.7"/></symbol>
+      <symbol id="gh-footer-check-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.4 2.7 2.7 5.2-5.6"/></symbol>
+      <symbol id="gh-footer-clock-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2.1"/></symbol>
+      <symbol id="gh-footer-fail-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9.2 9.2 5.6 5.6M14.8 9.2l-5.6 5.6"/></symbol>
+    </defs>
+  </svg>
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="ghf-hero">
+    <div class="ghf-hero-art pi-pop" style="--d:.12s">
+      <div class="pi-icon-frame pi-float"><div class="pi-icon-shadow"></div><div class="pi-icon-plate pi-glow-pulse"><img src="assets/gh-footer/icon.svg" alt="Pixel pull-request icon with three check-state blocks"></div><div class="pi-icon-brackets"><i></i><i></i><i></i><i></i></div></div>
+      <div class="ghf-pixel-trail"><i></i><i></i><i></i></div>
+    </div>
+    <div class="ghf-hero-copy">
+      <div class="pi-eyebrow pi-fade">pi extension · github in peripheral vision</div>
+      <h1 class="pi-in" style="--d:.08s">pi-gh-footer<span class="pi-cursor"></span></h1>
+      <p class="pi-lead pi-in" style="--d:.2s">The PR, the checks, and nothing that costs you a glance.</p>
+      <div class="pi-window ghf-hero-terminal pi-in" style="--d:.34s">
+        <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">pi footer</span><span class="r">refresh 30s</span></div>
+        <div class="pi-body">
+          <div class="ghf-footer-demo ghf-hero-demo">
+            <span class="ghf-pr"><svg><use href="#gh-footer-pr-glyph"/></svg><b>#41208</b></span>
+            <span class="ghf-divider">·</span>
+            <span class="ghf-check ghf-ok"><svg><use href="#gh-footer-check-glyph"/></svg><b>3</b></span>
+            <span class="ghf-check ghf-running"><svg><use href="#gh-footer-clock-glyph"/></svg><b>1</b></span>
+            <span class="ghf-hidden-zero" aria-hidden="true"><svg><use href="#gh-footer-fail-glyph"/></svg>0</span>
+          </div>
+          <div class="ghf-hero-notes">
+            <span class="ghf-link-note pi-fade" style="--d:.7s">only #41208 is clickable</span>
+            <span class="ghf-zero-note pi-fade" style="--d:.9s">zero states stay out</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pi-footer-tag"><span><span class="p">$</span> pi install npm:pi-gh-footer</span><span>with pi-footer + authenticated gh</span></div>
+</section>
+
+<section data-ext="gh-footer" class="pi-slide" id="gh-footer-2">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="pi-eyebrow pi-fade">the gap · context lives in two places</div>
+  <h2 class="pi-in">Your code is here. <span class="pi-accent">Your PR signal isn’t.</span></h2>
+  <div class="ghf-pain-grid">
+    <div class="pi-window ghf-context-window pi-slide-l" style="--d:.18s">
+      <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">working in pi</span><span class="r">branch: feat/auth</span></div>
+      <div class="pi-body pi-term">
+        <div><span class="p">›</span> finish the edge-case tests</div>
+        <div class="m">  editing src/auth/session.ts</div>
+        <div class="m">  68 lines changed</div>
+        <div class="ghf-caret-line"><span class="p">$</span> <span class="ghf-empty-status">footer: ______</span></div>
+      </div>
+    </div>
+    <div class="ghf-context-switch" aria-hidden="true"><span class="ghf-switch-dot"></span><span>check</span><i></i><span>switch</span></div>
+    <div class="pi-window ghf-browser-window pi-slide-r" style="--d:.3s">
+      <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">github.com/pull/41208</span><span class="r">CI</span></div>
+      <div class="pi-body">
+        <div class="ghf-check-row"><i class="ghf-spinner"></i><span>build</span><b>running</b></div>
+        <div class="ghf-check-row"><i class="ghf-spinner ghf-spinner-late"></i><span>integration</span><b>running</b></div>
+        <div class="ghf-check-row"><i class="ghf-mini-check">✓</i><span>lint</span><b class="ghf-ok-text">passed</b></div>
+        <div class="ghf-reload"><span>refresh</span><span>again</span><span>again</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="ghf-pain-answer pi-in" style="--d:.52s"><span class="ghf-answer-kicker">the footer should be enough</span><strong>one glance for PR state, without a browser detour.</strong></div>
+</section>
+
+<section data-ext="gh-footer" class="pi-slide" id="gh-footer-3">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="pi-eyebrow pi-fade">how it works · two sources, one truth</div>
+  <h2 class="pi-in">Branch first. URL fallback. <span class="pi-accent">Poll quietly.</span></h2>
+  <div class="ghf-pipeline">
+    <div class="ghf-source ghf-branch pi-in" style="--d:.15s">
+      <span class="ghf-node-number">01</span><h3>current branch</h3><code>git symbolic-ref</code><p>Ask <code>gh pr view</code> for this branch.</p>
+    </div>
+    <div class="ghf-priority pi-in" style="--d:.38s"><span>open PR</span><i></i><b>wins</b></div>
+    <div class="ghf-source ghf-fallback pi-in" style="--d:.6s">
+      <span class="ghf-node-number">02</span><h3>pinned URL</h3><code>github.com/…/pull/246</code><p>Used only when the branch has no open PR.</p>
+    </div>
+    <div class="ghf-flow ghf-flow-first" aria-hidden="true"><i></i></div>
+    <div class="ghf-flow ghf-flow-second" aria-hidden="true"><i></i></div>
+    <div class="ghf-output pi-in" style="--d:.9s">
+      <div class="ghf-output-label">every 30 seconds</div>
+      <div class="pi-window"><div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">pi-footer event</span><span class="r">validated repo + number</span></div><div class="pi-body ghf-publish-body"><span class="ghf-publish-dot"></span><code>pi-footer:update-widget</code><span class="ghf-publish-arrow">→</span><strong>draw the footer</strong></div></div>
+    </div>
+  </div>
+  <div class="ghf-safety-strip pi-in" style="--d:1.1s"><span><b>no PR</b> clears old values</span><span><b>offline / unauthenticated gh</b> returns no status</span><span><b>session shutdown</b> clears again</span></div>
+</section>
+
+<section data-ext="gh-footer" class="pi-slide" id="gh-footer-4">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="ghf-state-head">
+    <div><div class="pi-eyebrow pi-fade">read the room · animated check states</div><h2 class="pi-in">Only nonzero counts <span class="pi-accent">make the cut.</span></h2></div>
+    <button class="pi-replay-btn ghf-replay pi-fade" type="button" data-ghf-replay style="--d:.3s">↻ replay states</button>
+  </div>
+  <div class="ghf-state-stage pi-in" style="--d:.18s">
+    <div class="ghf-state-rail"><button class="is-active" type="button" data-ghf-state="0"><span>01</span>queued</button><i></i><button type="button" data-ghf-state="1"><span>02</span>mixed</button><i></i><button type="button" data-ghf-state="2"><span>03</span>failed</button><i></i><button type="button" data-ghf-state="3"><span>04</span>green</button></div>
+    <div class="pi-window ghf-live-window">
+      <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">extension status · pr-status</span><span class="r" data-ghf-caption>queued checks: 4 running</span></div>
+      <div class="pi-body">
+        <div class="ghf-live-bar" data-ghf-live></div>
+        <div class="ghf-state-equation">
+          <div><span>PR</span><code>#41208</code></div><b>·</b><div><span>passed</span><strong data-ghf-value="passed">0</strong></div><div><span>running</span><strong data-ghf-value="running">4</strong></div><div><span>failed</span><strong data-ghf-value="failed">0</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ghf-state-legend pi-in" style="--d:.7s"><span><i class="ghf-ok-bg">✓</i>success / neutral / skipped / expected</span><span><i class="ghf-running-bg">◷</i>queued / unknown / in progress</span><span><i class="ghf-failed-bg">×</i>failure / cancelled / timed out / error</span></div>
+</section>
+
+<section data-ext="gh-footer" class="pi-slide" id="gh-footer-5">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="pi-eyebrow pi-fade">using it · native to pi-footer</div>
+  <h2 class="pi-in">Pick the summary, <span class="pi-accent">or compose every pixel.</span></h2>
+  <div class="ghf-use-grid">
+    <div class="pi-window ghf-type-window pi-slide-l" style="--d:.16s">
+      <div class="pi-bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="t">pi session</span><span class="r">/footer</span></div>
+      <div class="pi-body pi-term">
+        <div class="ghf-typed-line"><span class="p">›</span> <span data-ghf-type="/footer">/footer</span></div>
+        <div class="ghf-menu-row pi-fade" style="--d:.5s"><i class="ghf-selected"></i><span>Extension Status</span><code>pr-status</code></div>
+        <div class="ghf-menu-row pi-fade" style="--d:.72s"><i></i><span>Event Value</span><code>widgetId</code></div>
+        <div class="ghf-terminal-result pi-fade" style="--d:1s"><span class="m">configured</span><div class="ghf-footer-demo"><span class="ghf-pr"><svg><use href="#gh-footer-pr-glyph"/></svg><b>#41208</b></span><span class="ghf-divider">·</span><span class="ghf-check ghf-ok"><svg><use href="#gh-footer-check-glyph"/></svg><b>3</b></span><span class="ghf-check ghf-running"><svg><use href="#gh-footer-clock-glyph"/></svg><b>1</b></span></div></div>
+      </div>
+    </div>
+    <div class="ghf-widget-panel pi-slide-r" style="--d:.32s">
+      <div class="ghf-widget-title"><span class="pi-badge olive">EXTENSION STATUS</span><p>Use <code>externalStatusKey: "pr-status"</code><br>with <code>fg: "default"</code>, no extra icon.</p></div>
+      <div class="ghf-widget-divider"><span>or arrange widgets</span></div>
+      <div class="ghf-widget-list"><span><code>gh-pr-number</code><b>linked #</b></span><span><code>gh-pr-state</code><b>open / merged / closed</b></span><span><code>gh-pr-checks</code><b>colored icons</b></span><span><code>gh-pr-passed</code><b>raw count</b></span><span><code>gh-pr-running</code><b>raw count</b></span><span><code>gh-pr-failed</code><b>raw count</b></span><span><code>gh-pr-repo</code><b>owner/repo</b></span><span><code>gh-pr-title</code><b>title</b></span></div>
+      <div class="ghf-null-note"><span>0 → null</span><p>Missing PRs and zero-count widgets clear, so your layout never lies.</p></div>
+    </div>
+  </div>
+</section>
+
+<section data-ext="gh-footer" class="pi-slide" id="gh-footer-6">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="pi-eyebrow pi-fade">practical benefit · compact by construction</div>
+  <h2 class="pi-in">Keep the signal. <span class="pi-accent">Know the boundaries.</span></h2>
+  <div class="ghf-benefit-layout">
+    <div class="ghf-benefit-core pi-in" style="--d:.14s">
+      <div class="ghf-core-label">what the footer gives you</div>
+      <div class="ghf-benefit-item"><span class="ghf-benefit-icon">#</span><div><h3>One-click PR</h3><p>OSC 8 wraps the PR number only.</p></div></div>
+      <div class="ghf-benefit-item"><span class="ghf-benefit-icon ghf-ok-text">✓</span><div><h3>Checks at a glance</h3><p>Passed, running, failed — only when nonzero.</p></div></div>
+      <div class="ghf-benefit-item"><span class="ghf-benefit-icon ghf-running-text">◷</span><div><h3>Live without ceremony</h3><p>Refreshes every 30 seconds in the background.</p></div></div>
+    </div>
+    <div class="ghf-limits pi-in" style="--d:.35s">
+      <div class="ghf-core-label">what it deliberately relies on</div>
+      <div class="ghf-limit-row"><span>01</span><p><b>pi-footer</b> is the host and the widget surface.</p></div>
+      <div class="ghf-limit-row"><span>02</span><p><b>git + authenticated gh</b> find and read the PR.</p></div>
+      <div class="ghf-limit-row"><span>03</span><p><b>Nerd Font + OSC 8 terminal</b> render glyphs and clickable links.</p></div>
+      <div class="ghf-limit-note">If any lookup fails, status clears instead of presenting stale certainty.</div>
+    </div>
+  </div>
+</section>
+
+<section data-ext="gh-footer" class="pi-slide" id="gh-footer-7">
+  <div class="pi-corners"><i></i><i></i><i></i><i></i></div>
+  <div class="ghf-install-hero">
+    <div class="ghf-install-copy">
+      <div class="pi-eyebrow pi-fade">verified install path</div>
+      <h2 class="pi-in">Add PR context <span class="pi-accent">where work already happens.</span></h2>
+      <div class="pi-install ghf-install-command pi-in" style="--d:.22s"><span class="p">$</span><span data-ghf-install>pi install npm:pi-footer<br>pi install npm:pi-gh-footer</span><i class="pi-cursor"></i></div>
+      <div class="ghf-install-sequence pi-in" style="--d:.55s"><span><b>1</b>install both</span><i></i><span><b>2</b>disable pi-pr-status if present</span><i></i><span><b>3</b>reload Pi</span></div>
+    </div>
+    <div class="ghf-install-art pi-pop" style="--d:.3s">
+      <div class="ghf-mini-banner"><img src="assets/gh-footer/banner.svg" alt="pi-gh-footer canonical banner preview"></div>
+      <div class="ghf-final-status"><span class="ghf-pr"><svg><use href="#gh-footer-pr-glyph"/></svg><b>#41208</b></span><span class="ghf-divider">·</span><span class="ghf-check ghf-ok"><svg><use href="#gh-footer-check-glyph"/></svg><b>4</b></span></div>
+    </div>
+  </div>
+  <div class="ghf-prereq-line pi-in" style="--d:.75s"><span>requires</span><b>git</b><b>authenticated gh</b><b>Nerd Font</b><b>OSC 8 terminal</b></div>
+  <div class="pi-footer-tag"><span>github.com/championswimmer/pi-gh-footer</span><span>compact PR status for Pi + pi-footer</span></div>
+</section>
+
+<section id="pi-outro" class="pi-slide pi-intro pi-outro" data-ext="pi" aria-label="Choose a Pi extension to try next">
+  <header class="outro-top">
+    <div><p class="eyebrow">Your next move</p><h2>Start with <em>one lever.</em></h2></div>
+    <p>Pick the extension that removes the most friction from your current session. You can always come back for the rest.</p>
+  </header>
+  <div class="outro-picker" role="group" aria-label="Choose an extension to install">
+    <button class="pick-ext" type="button" data-ext-name="context-usage" data-slide="context-usage-1" aria-pressed="true"><img src="assets/shared/icons/context-usage.svg" alt="">context-usage</button>
+    <button class="pick-ext" type="button" data-ext-name="gauge" data-slide="gauge-1" aria-pressed="false"><img src="assets/shared/icons/gauge.svg" alt="">gauge</button>
+    <button class="pick-ext" type="button" data-ext-name="faster" data-slide="faster-1" aria-pressed="false"><img src="assets/shared/icons/faster.svg" alt="">faster</button>
+    <button class="pick-ext" type="button" data-ext-name="context-prune" data-slide="context-prune-1" aria-pressed="false"><img src="assets/shared/icons/context-prune.svg" alt="">context-prune</button>
+    <button class="pick-ext" type="button" data-ext-name="cache-graph" data-slide="cache-graph-1" aria-pressed="false"><img src="assets/shared/icons/cache-graph.svg" alt="">cache-graph</button>
+    <button class="pick-ext" type="button" data-ext-name="context-decisions" data-slide="context-decisions-1" aria-pressed="false"><img src="assets/shared/icons/context-decisions.svg" alt="">context-decisions</button>
+    <button class="pick-ext" type="button" data-ext-name="checklist" data-slide="checklist-1" aria-pressed="false"><img src="assets/shared/icons/checklist.svg" alt="">checklist</button>
+    <button class="pick-ext" type="button" data-ext-name="subagent-manager" data-slide="subagent-manager-1" aria-pressed="false"><img src="assets/shared/icons/subagent-manager.svg" alt="">subagent-manager</button>
+    <button class="pick-ext" type="button" data-ext-name="background-monitor" data-slide="background-monitor-1" aria-pressed="false"><img src="assets/shared/icons/background-monitor.svg" alt="">background-monitor</button>
+    <button class="pick-ext" type="button" data-ext-name="gh-footer" data-slide="gh-footer-1" aria-pressed="false"><img src="assets/shared/icons/gh-footer.svg" alt="">gh-footer</button>
+  </div>
+  <div class="outro-terminal" aria-live="polite">
+    <span class="terminal-prompt" aria-hidden="true">$</span>
+    <code id="install-command">pi install npm:pi-context-usage</code>
+    <span class="copy-status" id="copy-status" role="status"></span>
+    <button type="button" id="copy-install">Copy</button>
+    <a id="replay-chapter" href="#/context-usage-1">Replay chapter</a>
+  </div>
+  <p class="outro-close">Ten small tools. One more deliberate coding loop. · Press M for the map.</p>
+</section>
+
+</div></div>
+<script src="assets/shared/vendor/reveal.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>

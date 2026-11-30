@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#F1BE58" stop-opacity="0.18"/><stop offset="1" stop-color="#F1BE58" stop-opacity="0"/></radialGradient>
+<radialGradient id="vig" cx="50%" cy="50%" r="75%"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.45"/></radialGradient>
+</defs>
+<rect width="1200" height="630" fill="#0d1116"/>
+<path d="M40 0V630M80 0V630M120 0V630M160 0V630M200 0V630M240 0V630M280 0V630M320 0V630M360 0V630M400 0V630M440 0V630M480 0V630M520 0V630M560 0V630M600 0V630M640 0V630M680 0V630M720 0V630M760 0V630M800 0V630M840 0V630M880 0V630M920 0V630M960 0V630M1000 0V630M1040 0V630M1080 0V630M1120 0V630M1160 0V630M0 40H1200M0 80H1200M0 120H1200M0 160H1200M0 200H1200M0 240H1200M0 280H1200M0 320H1200M0 360H1200M0 400H1200M0 440H1200M0 480H1200M0 520H1200M0 560H1200M0 600H1200" stroke="#fff" stroke-opacity="0.035" stroke-width="1" shape-rendering="crispEdges"/>
+<rect width="1200" height="630" fill="url(#vig)"/>
+<rect x="72" y="58" width="14" height="14" fill="#F1BE58"/>
+<text x="98" y="72" font-family="Departure Mono, 'DejaVu Sans Mono', monospace" font-size="20" fill="#757d89">pi extension</text>
+<path d="M1128 48H1152V72" fill="none" stroke="#495059" stroke-width="2"/>
+<path d="M1140 52V68M1132 60H1148" stroke="#757d89" stroke-width="2"/>
+<circle cx="222" cy="300" r="260" fill="url(#glow)"/>
+<rect x="84" y="162" width="300" height="300" rx="52" fill="#212730" stroke="#495059" stroke-width="2"/>
+<path d="M60 150V130H80 M376 130H396V150 M60 474V494H80 M396 494H376V474" fill="none" stroke="#F1BE58" stroke-width="2"/>
+<g transform="translate(72 150) scale(0.5859375)">
+<clipPath id="ci2"><rect width="512" height="512" rx="88"/></clipPath>
+<rect width="512" height="512" rx="88" fill="#161d27"/>
+<g clip-path="url(#ci2)" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1" shape-rendering="crispEdges"><path d="M32 0V512M0 32H512M64 0V512M0 64H512M96 0V512M0 96H512M128 0V512M0 128H512M160 0V512M0 160H512M192 0V512M0 192H512M224 0V512M0 224H512M256 0V512M0 256H512M288 0V512M0 288H512M320 0V512M0 320H512M352 0V512M0 352H512M384 0V512M0 384H512M416 0V512M0 416H512M448 0V512M0 448H512M480 0V512M0 480H512"/></g>
+<rect x="6" y="6" width="500" height="500" rx="82" fill="none" stroke="#495059" stroke-width="2"/>
+<path d="M28 48V28H48 M464 28H484V48 M28 464V484H48 M464 484H484V464" fill="none" stroke="#757d89" stroke-width="2"/>
+<g shape-rendering="crispEdges"><rect x="87" y="277" width="46" height="46" fill="#4D9ABF"/><rect x="98" y="221" width="46" height="46" fill="#4D9ABF"/><rect x="130" y="174" width="46" height="46" fill="#F1BE58"/><rect x="177" y="142" width="46" height="46" fill="#F1BE58"/><rect x="233" y="131" width="46" height="46" fill="#F1BE58"/><rect x="289" y="142" width="46" height="46" fill="#F09082"/><rect x="336" y="174" width="46" height="46" fill="#495059"/><rect x="368" y="221" width="46" height="46" fill="#495059"/><rect x="379" y="277" width="46" height="46" fill="#495059"/><rect x="261" y="234" width="32" height="32" fill="#ebe7e4"/><rect x="275" y="199" width="32" height="32" fill="#ebe7e4"/><rect x="228" y="272" width="56" height="56" fill="#ebe7e4"/><rect x="244" y="288" width="24" height="24" fill="#161d27"/><rect x="88" y="348" width="336" height="24" fill="#757d89"/></g>
+</g>
+<text x="430" y="206" font-family="Departure Mono, 'DejaVu Sans Mono', monospace" font-size="68" fill="#ebe7e4">pi-gauge</text>
+<rect x="774" y="156" width="34" height="56" fill="#F1BE58"/>
+<text x="430" y="256" font-family="CommitMono, 'DejaVu Sans Mono', monospace" font-size="24" fill="#9fa4ab">Live tokens/sec and TTFT in your status bar.</text>
+<rect x="430" y="286" width="698" height="234" rx="8" fill="#161d27" stroke="#495059" stroke-width="1.5"/>
+<path d="M430 322H1128" stroke="#495059" stroke-width="1.5"/>
+<circle cx="452" cy="304" r="5" fill="#495059"/><circle cx="470" cy="304" r="5" fill="#495059"/><circle cx="488" cy="304" r="5" fill="#F1BE58"/>
+<text x="508" y="311" font-family="Departure Mono, 'DejaVu Sans Mono', monospace" font-size="20" fill="#757d89">one LLM call</text>
+<g font-family="CommitMono, 'DejaVu Sans Mono', monospace" font-size="20">
+<text x="470" y="356" fill="#4D9ABF">TTFT 412ms</text>
+<text x="640" y="356" fill="#F1BE58">84.2 tok / 2s = 42.1 t/s</text>
+<rect x="470" y="372" width="127" height="20" fill="#4D9ABF"/>
+<rect x="597" y="372" width="10" height="20" fill="#F1BE58"/><rect x="611" y="372" width="10" height="20" fill="#F1BE58"/><rect x="625" y="372" width="10" height="20" fill="#F1BE58"/><rect x="639" y="372" width="10" height="20" fill="#F1BE58"/><rect x="653" y="372" width="10" height="20" fill="#F1BE58"/><rect x="667" y="372" width="10" height="20" fill="#F1BE58"/><rect x="681" y="372" width="10" height="20" fill="#F1BE58"/><rect x="695" y="372" width="10" height="20" fill="#F1BE58"/><rect x="709" y="372" width="10" height="20" fill="#F1BE58"/><rect x="723" y="372" width="10" height="20" fill="#F1BE58"/><rect x="737" y="372" width="10" height="20" fill="#F1BE58"/><rect x="751" y="372" width="10" height="20" fill="#F1BE58"/><rect x="765" y="372" width="10" height="20" fill="#F1BE58"/><rect x="779" y="372" width="10" height="20" fill="#F1BE58"/><rect x="793" y="372" width="10" height="20" fill="#F1BE58"/><rect x="807" y="372" width="10" height="20" fill="#F1BE58"/><rect x="821" y="372" width="10" height="20" fill="#F1BE58"/><rect x="835" y="372" width="10" height="20" fill="#F1BE58"/><rect x="849" y="372" width="10" height="20" fill="#F1BE58"/><rect x="863" y="372" width="10" height="20" fill="#F1BE58"/><rect x="877" y="372" width="10" height="20" fill="#F1BE58"/><rect x="891" y="372" width="10" height="20" fill="#F1BE58"/><rect x="905" y="372" width="10" height="20" fill="#F1BE58"/><rect x="919" y="372" width="10" height="20" fill="#F1BE58"/><rect x="933" y="372" width="10" height="20" fill="#F1BE58"/><rect x="947" y="372" width="10" height="20" fill="#F1BE58"/><rect x="961" y="372" width="10" height="20" fill="#F1BE58"/><rect x="975" y="372" width="10" height="20" fill="#F1BE58"/><rect x="989" y="372" width="10" height="20" fill="#F1BE58"/><rect x="1003" y="372" width="10" height="20" fill="#F1BE58"/><rect x="1017" y="372" width="10" height="20" fill="#F1BE58"/><rect x="1031" y="372" width="10" height="20" fill="#F1BE58"/><rect x="1045" y="372" width="10" height="20" fill="#F1BE58"/><rect x="1059" y="372" width="10" height="20" fill="#F1BE58"/><rect x="1073" y="372" width="10" height="20" fill="#F1BE58"/>
+<path d="M470 364V400M597 364V400M1088 364V400" stroke="#ebe7e4" stroke-width="2"/>
+<text x="470" y="426" fill="#9fa4ab">request</text>
+<text x="580" y="426" fill="#9fa4ab">first token</text>
+<text x="1088" y="426" fill="#9fa4ab" text-anchor="end">message_end</text>
+</g>
+<rect x="470" y="450" width="300" height="50" rx="25" fill="#212730" stroke="#F1BE58" stroke-width="2"/>
+<path d="M500 460L488 478H497L493 492L507 472H498Z" fill="#F1BE58"/>
+<text x="514" y="483" font-family="CommitMono, 'DejaVu Sans Mono', monospace" font-size="22" font-weight="700" fill="#F1BE58">42.1 t/s</text>
+<circle cx="650" cy="475" r="9" fill="none" stroke="#4D9ABF" stroke-width="2.5"/><path d="M650 469V475H655" fill="none" stroke="#4D9ABF" stroke-width="2.5"/>
+<text x="669" y="483" font-family="CommitMono, 'DejaVu Sans Mono', monospace" font-size="22" font-weight="700" fill="#4D9ABF">412ms</text>
+<text x="1088" y="483" font-family="CommitMono, 'DejaVu Sans Mono', monospace" font-size="20" fill="#757d89" text-anchor="end">status bar</text>
+<text x="72" y="588" font-family="CommitMono, 'DejaVu Sans Mono', monospace" font-size="20" fill="#F1BE58">$</text>
+<text x="96" y="588" font-family="CommitMono, 'DejaVu Sans Mono', monospace" font-size="20" fill="#9fa4ab">pi install npm:pi-gauge</text>
+<text x="1128" y="588" font-family="CommitMono, 'DejaVu Sans Mono', monospace" font-size="19" fill="#757d89" text-anchor="end">github.com/championswimmer/pi-gauge</text>
+</svg>
