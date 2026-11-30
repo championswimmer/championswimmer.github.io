@@ -9,13 +9,13 @@
     "cover": "/slides/pi-exts-agy/deck/cover.png"
   },
   {
-    "id": "pi-exts-claude",
-    "slug": "pi-exts-claude",
+    "id": "pi-exts-pi",
+    "slug": "pi-exts-pi",
     "type": "revealjs",
     "title": "Pi, Extended: Ten Extensions for the Pi Coding Agent",
     "description": "An animated tour of ten Pi extensions: what each one is for, the problem it solves, how to use it, and why you'll want it.",
     "date": "2026-11-30",
-    "cover": "/slides/pi-exts-claude/deck/cover.png"
+    "cover": "/slides/pi-exts-pi/deck/cover.png"
   },
   {
     "id": "build-your-own-coding-harness",
