@@ -1,5 +1,14 @@
 [
   {
+    "id": "pi-exts-agy",
+    "slug": "pi-exts-agy",
+    "type": "revealjs",
+    "title": "The Pi Extension Suite",
+    "description": "Ten focused extensions for Pi — from live context grids and token gauges to prompt pruning, cache graphs, parallel subagents, and background tmux monitors.",
+    "date": "2026-11-30",
+    "cover": "/slides/pi-exts-agy/deck/cover.png"
+  },
+  {
     "id": "pi-exts-claude",
     "slug": "pi-exts-claude",
     "type": "revealjs",
