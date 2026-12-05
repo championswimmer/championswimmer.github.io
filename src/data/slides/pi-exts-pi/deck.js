@@ -2,11 +2,70 @@ if (/[?&]still\b/.test(location.search)) {
   document.documentElement.classList.add("pi-still");
 }
 
+var isEmbedded = window.self !== window.top;
+var hasPortraitScreen = window.screen.height > window.screen.width;
+var usePortraitReader = document.body.classList.contains("pi-combined") && !isEmbedded && window.innerWidth <= 800 && window.innerHeight > window.innerWidth;
+if (usePortraitReader) document.documentElement.classList.add("pi-portrait-reader");
+if (isEmbedded && hasPortraitScreen) document.documentElement.classList.add("pi-portrait-embedded");
+var orientationTimer = null;
+window.addEventListener("resize", function () {
+  window.clearTimeout(orientationTimer);
+  orientationTimer = window.setTimeout(function () {
+    var shouldUseReader = document.body.classList.contains("pi-combined") && !isEmbedded && window.innerWidth <= 800 && window.innerHeight > window.innerWidth;
+    if (shouldUseReader !== usePortraitReader) location.reload();
+  }, 250);
+});
+
 var initialDeepLink = location.hash.replace(/^#\/?/, "").split("/")[0];
 
+function buildPortraitReader() {
+  if (!usePortraitReader || !document.body.classList.contains("pi-combined")) return;
+  var chapterSlides = document.querySelectorAll(".slides > section.pi-slide:not(.pi-intro)");
+  chapterSlides.forEach(function (slide) {
+    var title = slide.querySelector("h1, h2, h3");
+    var extension = slide.getAttribute("data-ext") || "chapter";
+    var chapter = slide.getAttribute("data-chapter") || "Pi extension";
+    var sequence = slide.querySelector(".pi-eyebrow, [class*='kicker']");
+    var paragraphs = Array.prototype.slice.call(slide.querySelectorAll("p, .pi-term, .pi-card"));
+    var points = [];
+    paragraphs.forEach(function (node) {
+      if (node.closest(".mobile-reading, .pi-footer-tag")) return;
+      var text = node.textContent.replace(/\s+/g, " ").trim();
+      if (text && !points.includes(text) && text.length > 12) points.push(text.slice(0, 240));
+    });
+    points = points.slice(0, 4);
+    var visualId = slide.id;
+    var reader = document.createElement("article");
+    reader.className = "mobile-reading";
+    reader.innerHTML = '<header class="mobile-reading-head"><span>' +
+      extension.replace(/-/g, " ") + '</span><span>' + chapter + '</span></header>' +
+      '<p class="mobile-reading-kicker">' + (sequence ? sequence.textContent.replace(/\s+/g, " ").trim() : "Chapter slide") + '</p>' +
+      '<h2>' + (title ? title.textContent.replace(/\s+/g, " ").trim() : visualId.replace(/-/g, " ")) + '</h2>' +
+      '<div class="mobile-reading-rule"></div>' +
+      '<div class="mobile-reading-points"></div>' +
+      '<div class="mobile-reading-note"><strong>Full visual</strong><span>Rotate to landscape for the authored 1280 × 720 composition.</span></div>' +
+      '<nav class="mobile-reading-actions" aria-label="Mobile deck navigation">' +
+      '<button type="button" data-reader-prev>Previous</button><a href="#/ecosystem-map">Chapter map</a>' +
+      '<button type="button" data-reader-next>Next</button></nav>';
+    var list = reader.querySelector(".mobile-reading-points");
+    points.forEach(function (text) {
+      var p = document.createElement("p");
+      p.textContent = text;
+      list.appendChild(p);
+    });
+    Array.prototype.slice.call(slide.children).forEach(function (child) {
+      child.setAttribute("aria-hidden", "true");
+      child.inert = true;
+    });
+    slide.appendChild(reader);
+  });
+}
+
+buildPortraitReader();
+
 Reveal.initialize({ 
-  width: 1280,
-  height: 720,
+  width: usePortraitReader ? 720 : 1280,
+  height: usePortraitReader ? 1560 : 720,
   margin: 0,
   minScale: 0.2,
   maxScale: 2,
@@ -15,7 +74,7 @@ Reveal.initialize({
   progress: true,
   slideNumber: "c / t",
   transition: "fade",
-  transitionSpeed: "fast",
+  transitionSpeed: "slow",
   backgroundTransition: "fade",
   center: false,
   fragments: true,
@@ -26,6 +85,8 @@ Reveal.initialize({
   autoAnimateDuration: 0.8,
   viewDistance: 3,
   mobileViewDistance: 2,
+  view: "slide",
+  scrollActivationWidth: 0,
 });
 
 (function () {
@@ -66,9 +127,13 @@ Reveal.initialize({
     var numEl = hud.querySelector(".idx");
     if (slide.id === "pi-cover" || slide.id === "ecosystem-map") {
       hud.classList.add("is-hidden");
+      hud.inert = true;
+      hud.setAttribute("aria-hidden", "true");
       return;
     }
     hud.classList.remove("is-hidden");
+    hud.inert = false;
+    hud.setAttribute("aria-hidden", "false");
     if (idx >= 0) {
       if (numEl) numEl.textContent = String(idx + 1).padStart(2, "0") + "/" + ORDER.length;
       if (labelEl) labelEl.textContent = "pi-" + ext;
@@ -94,7 +159,77 @@ Reveal.initialize({
   window.setTimeout(restoreInitialDeepLink, 80);
   window.setTimeout(restoreInitialDeepLink, 350);
 });
-  Reveal.on("slidechanged", function (e) { updateHud(e.currentSlide); });
+  var overviewActive = false;
+  function syncSlideAccessibility(current, previous) {
+    var focusWasOnPrevious = Boolean(previous && previous.contains(document.activeElement));
+    var slides = Array.prototype.slice.call(document.querySelectorAll(".reveal .slides > section.pi-slide"));
+    slides.forEach(function (slide) {
+      var active = overviewActive || slide === current;
+      slide.inert = !active;
+      slide.setAttribute("aria-hidden", active ? "false" : "true");
+      if (slide === current) {
+        slide.setAttribute("aria-current", "step");
+        slide.tabIndex = -1;
+      } else {
+        slide.removeAttribute("aria-current");
+      }
+    });
+    if (focusWasOnPrevious && current && !overviewActive) {
+      window.requestAnimationFrame(function () { current.focus({ preventScroll: true }); });
+    }
+  }
+
+  Reveal.on("slidechanged", function (e) {
+    updateHud(e.currentSlide);
+    syncSlideAccessibility(e.currentSlide, e.previousSlide);
+  });
+  Reveal.on("overviewshown", function () {
+    overviewActive = true;
+    syncSlideAccessibility(Reveal.getCurrentSlide());
+  });
+  Reveal.on("overviewhidden", function () {
+    overviewActive = false;
+    var current = Reveal.getCurrentSlide();
+    syncSlideAccessibility(current);
+    if (!current.contains(document.activeElement)) current.focus({ preventScroll: true });
+  });
+
+  if (isEmbedded && hasPortraitScreen && document.body.classList.contains("pi-combined")) {
+    var frameAid = document.createElement("a");
+    frameAid.className = "pi-frame-aid";
+    frameAid.href = location.href.split("#")[0];
+    frameAid.target = "_top";
+    frameAid.textContent = "Open readable portrait deck ↗";
+    frameAid.setAttribute("aria-label", "Open the full Pi deck in a readable portrait layout");
+    document.body.appendChild(frameAid);
+  }
+
+  var cue = null;
+  var cueTimer = null;
+  function showChapterCue(previous, current) {
+    if (!current || document.documentElement.classList.contains("pi-still") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var oldExt = previous && previous.getAttribute("data-ext");
+    var newExt = current.getAttribute("data-ext");
+    var isAct = current.classList.contains("pi-act");
+    var crossedChapter = oldExt !== newExt;
+    if (!crossedChapter && !isAct) return;
+    if (!cue) {
+      cue = document.createElement("div");
+      cue.className = "pi-chapter-transition";
+      cue.setAttribute("aria-hidden", "true");
+      document.body.appendChild(cue);
+    }
+    var actLabel = current.getAttribute("data-act-label");
+    var extIndex = ORDER.indexOf(newExt);
+    cue.textContent = isAct ? (actLabel || "NEXT ACT") : String(extIndex + 1).padStart(2, "0") + " / 10 · " + newExt;
+    cue.classList.remove("is-visible");
+    void cue.offsetWidth;
+    cue.classList.add("is-visible");
+    window.clearTimeout(cueTimer);
+    cueTimer = window.setTimeout(function () { cue.classList.remove("is-visible"); }, 1050);
+  }
+  Reveal.on("slidechanged", function (e) { showChapterCue(e.previousSlide, e.currentSlide); });
+  Reveal.on("ready", function (e) { syncSlideAccessibility(e.currentSlide); });
 
   if (document.body.classList.contains("pi-combined")) {
     document.addEventListener("keydown", function (e) {
@@ -108,6 +243,12 @@ Reveal.initialize({
           if (indices) Reveal.slide(indices.h, indices.v || 0);
         }
       }
+    });
+    document.addEventListener("click", function (e) {
+      var previous = e.target.closest && e.target.closest("[data-reader-prev]");
+      var next = e.target.closest && e.target.closest("[data-reader-next]");
+      if (previous) { e.preventDefault(); Reveal.prev(); }
+      if (next) { e.preventDefault(); Reveal.next(); }
     });
   }
 })();
@@ -150,6 +291,8 @@ window.PiDeck = {
   var replay = document.getElementById("replay-chapter");
   var copy = document.getElementById("copy-install");
   var status = document.getElementById("copy-status");
+  var manualCopy = document.getElementById("manual-copy");
+  var manualInput = document.getElementById("manual-copy-command");
   var picks = Array.prototype.slice.call(document.querySelectorAll(".pick-ext"));
 
   function selectExtension(button) {
@@ -158,6 +301,11 @@ window.PiDeck = {
     });
     var name = button.dataset.extName;
     command.textContent = "pi install npm:pi-" + name;
+    if (manualInput) manualInput.value = command.textContent;
+    if (manualCopy) {
+      manualCopy.classList.remove("is-visible");
+      manualCopy.setAttribute("aria-hidden", "true");
+    }
     replay.href = "#/" + button.dataset.slide;
     replay.setAttribute("aria-label", "Replay the " + name + " chapter");
     status.textContent = "";
@@ -169,22 +317,46 @@ window.PiDeck = {
 
   if (copy) {
     copy.addEventListener("click", async function () {
+      var trigger = this;
+      var priorFocus = document.activeElement;
       var text = command.textContent;
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch (_) {
+      var copied = false;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        try {
+          await navigator.clipboard.writeText(text);
+          copied = true;
+        } catch (_) { /* Try the legacy browser path only when it reports success. */ }
+      }
+      if (!copied && typeof document.execCommand === "function") {
         var area = document.createElement("textarea");
         area.value = text;
         area.setAttribute("readonly", "");
         area.style.position = "fixed";
-        area.style.opacity = "0";
+        area.style.inset = "-9999px auto auto -9999px";
         document.body.appendChild(area);
         area.select();
-        document.execCommand("copy");
+        try { copied = document.execCommand("copy") === true; }
+        catch (_) { copied = false; }
         area.remove();
       }
-      status.textContent = "Copied ✓";
-      window.setTimeout(function () { status.textContent = ""; }, 1800);
+      trigger.focus({ preventScroll: true });
+      if (priorFocus && priorFocus !== trigger && priorFocus.isConnected) {
+        trigger.focus({ preventScroll: true });
+      }
+      if (copied) {
+        status.textContent = "Copied ✓";
+        if (manualCopy) {
+          manualCopy.classList.remove("is-visible");
+          manualCopy.setAttribute("aria-hidden", "true");
+        }
+      } else {
+        status.textContent = "Copy failed — use the command field below";
+        if (manualInput) manualInput.value = text;
+        if (manualCopy) {
+          manualCopy.classList.add("is-visible");
+          manualCopy.setAttribute("aria-hidden", "false");
+        }
+      }
     });
   }
 })();
