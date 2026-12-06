@@ -1,0 +1,424 @@
+---
+/**
+ * Fan curve illustrations for "Manual Fan Control on the Beelink GTR9 Pro (Linux)".
+ *
+ * Variants:
+ *   - 'bios-vs-daemon' : IT8613E SmartGuardian firmware curve vs. gtr9-fan-control
+ *                        default curve + idle zero-RPM stop branch.
+ *   - 'normal-duty-cap': Effect of `fanctl auto --max=N` clamping normal points
+ *                        below `critical_temp_c` while keeping `85:100`.
+ */
+type Variant = 'bios-vs-daemon' | 'normal-duty-cap';
+
+interface Props {
+	variant: Variant;
+}
+
+const { variant } = Astro.props;
+
+const LEFT = 64;
+const RIGHT = 676;
+const TOP = 30;
+const BOTTOM = 280;
+
+const tMin = variant === 'bios-vs-daemon' ? 25 : 40;
+const tMax = variant === 'bios-vs-daemon' ? 95 : 90;
+
+const x = (temp: number) => Number((LEFT + ((temp - tMin) / (tMax - tMin)) * (RIGHT - LEFT)).toFixed(1));
+const y = (duty: number) => Number((BOTTOM - (duty / 100) * (BOTTOM - TOP)).toFixed(1));
+
+const linePath = (pts: [number, number][]) =>
+	pts.map(([t, d], i) => `${i === 0 ? 'M' : 'L'} ${x(t)} ${y(d)}`).join(' ');
+
+const yTicks = [0, 20, 40, 60, 80, 100];
+const xTicks = variant === 'bios-vs-daemon' ? [30, 40, 50, 60, 70, 80, 90] : [40, 50, 60, 70, 80, 90];
+
+// Variant 1: IT8613E SmartGuardian vs gtr9-fan-control default curve
+// Firmware: pwm2_auto_point1_temp=30000, point2=35000, auto_start=60 (23.5%), point3=91000 (100%)
+const biosCurve: [number, number][] = [
+	[25, 0],
+	[30, 0],
+	[35, 23.5],
+	[91, 100],
+	[95, 100],
+];
+
+// Daemon default: 0:15,50:20,60:28,70:44,78:60,85:100 (at 25°C, interpolated = 17.5%)
+const daemonDefault: [number, number][] = [
+	[25, 17.5],
+	[50, 20],
+	[60, 28],
+	[70, 44],
+	[78, 60],
+	[85, 100],
+	[95, 100],
+];
+
+const daemonDots: { t: number; d: number; label: string; dx: number; dy: number; anchor: 'start' | 'middle' | 'end' }[] = [
+	{ t: 50, d: 20, label: '50°C · 20%', dx: 0, dy: 18, anchor: 'middle' },
+	{ t: 60, d: 28, label: '60°C · 28%', dx: 8, dy: 16, anchor: 'start' },
+	{ t: 70, d: 44, label: '70°C · 44%', dx: 8, dy: 14, anchor: 'start' },
+	{ t: 78, d: 60, label: '78°C · 60%', dx: 9, dy: 8, anchor: 'start' },
+	{ t: 85, d: 100, label: '85°C · 100%', dx: -6, dy: -10, anchor: 'end' },
+];
+
+const idleStop: [number, number][] = [
+	[25, 0],
+	[45, 0],
+];
+
+// Variant 2: normal-duty-cap (zoomed 40°C → 90°C)
+const uncappedZoom: [number, number][] = [
+	[40, 19],
+	[50, 20],
+	[60, 28],
+	[70, 44],
+	[78, 60],
+	[85, 100],
+	[90, 100],
+];
+
+const cap80Curve: [number, number][] = [
+	[40, 19],
+	[50, 20],
+	[60, 28],
+	[70, 44],
+	[78, 60],
+	[84, 80],
+	[85, 100],
+	[90, 100],
+];
+
+const cap50Curve: [number, number][] = [
+	[40, 19],
+	[50, 20],
+	[60, 28],
+	[70, 44],
+	[78, 50],
+	[84, 50],
+	[85, 100],
+	[90, 100],
+];
+
+const meta: Record<Variant, { title: string; desc: string }> = {
+	'bios-vs-daemon': {
+		title: 'BIOS SmartGuardian curve versus gtr9-fan-control userspace curve',
+		desc: 'Plot of fan duty from 0 to 100 percent against temperature from 25 to 95 degrees Celsius. The dashed BIOS curve jumps to 23.5 percent at 35 degrees and climbs linearly to 100 percent at 91 degrees, whereas the solid userspace daemon curve stays quieter at 15 to 28 percent through 60 degrees, supports zero-RPM idle stop at or below 45 degrees, and hits 100 percent at 85 degrees.',
+	},
+	'normal-duty-cap': {
+		title: 'Effect of fanctl auto --max normal-duty capping',
+		desc: 'Plot of fan duty from 40 to 90 degrees Celsius comparing the uncapped default curve with --max=80 and --max=50. Normal curve points below 85 degrees are clamped and an injected knee at 84 degrees holds the cap until the critical 85 degree endpoint steps to 100 percent.',
+	},
+};
+
+const { title, desc } = meta[variant];
+const titleId = `fan-fig-${variant}-title`;
+const descId = `fan-fig-${variant}-desc`;
+---
+
+<figure class="fan-fig">
+	<svg viewBox="0 0 720 340" role="img" aria-labelledby={`${titleId} ${descId}`}>
+		<title id={titleId}>{title}</title>
+		<desc id={descId}>{desc}</desc>
+
+		{/* Horizontal percentage gridlines */}
+		{
+			yTicks.slice(1).map((pct) => (
+				<line class="grid" x1={LEFT} y1={y(pct)} x2={RIGHT} y2={y(pct)} />
+			))
+		}
+
+		{/* Variant-specific background guides */}
+		{
+			variant === 'bios-vs-daemon' && (
+				<line class="crit-guide" x1={x(85)} y1={TOP} x2={x(85)} y2={BOTTOM} />
+			)
+		}
+
+		{
+			variant === 'normal-duty-cap' && (
+				<>
+					<rect
+						class="emergency-band"
+						x={x(85)}
+						y={TOP}
+						width={RIGHT - x(85)}
+						height={BOTTOM - TOP}
+					/>
+					<line class="cap-guide" x1={LEFT} y1={y(80)} x2={x(84)} y2={y(80)} />
+					<line class="cap-guide" x1={LEFT} y1={y(50)} x2={x(84)} y2={y(50)} />
+					<text class="band-lbl" x={(x(85) + RIGHT) / 2} y={145} text-anchor="middle">
+						≥85°C
+					</text>
+					<text class="band-lbl" x={(x(85) + RIGHT) / 2} y={162} text-anchor="middle">
+						critical
+					</text>
+					<text class="band-lbl" x={(x(85) + RIGHT) / 2} y={179} text-anchor="middle">
+						100%
+					</text>
+				</>
+			)
+		}
+
+		{/* Axes */}
+		<path class="axis" d={`M ${LEFT} ${TOP - 8} L ${LEFT} ${BOTTOM} L ${RIGHT + 14} ${BOTTOM}`} />
+		<path class="axis" d={`M ${LEFT - 5} ${TOP} L ${LEFT} ${TOP - 10} L ${LEFT + 5} ${TOP}`} />
+		<path class="axis" d={`M ${RIGHT + 8} ${BOTTOM - 5} L ${RIGHT + 18} ${BOTTOM} L ${RIGHT + 8} ${BOTTOM + 5}`} />
+
+		{/* Y ticks and label */}
+		{
+			yTicks.map((pct) => (
+				<>
+					<line class="tick-mark" x1={LEFT - 4} y1={y(pct)} x2={LEFT} y2={y(pct)} />
+					<text class="tick" x={LEFT - 10} y={y(pct) + 4} text-anchor="end">
+						{pct}%
+					</text>
+				</>
+			))
+		}
+		<text class="axis-lbl" x={LEFT + 10} y={TOP - 12}>duty (%)</text>
+
+		{/* X ticks and label */}
+		{
+			xTicks.map((temp) => (
+				<>
+					<line class="tick-mark" x1={x(temp)} y1={BOTTOM} x2={x(temp)} y2={BOTTOM + 4} />
+					<text class="tick" x={x(temp)} y={BOTTOM + 19} text-anchor="middle">
+						{temp}°
+					</text>
+				</>
+			))
+		}
+		<text class="axis-lbl" x={RIGHT} y={BOTTOM + 42} text-anchor="end">
+			temperature (°C)
+		</text>
+
+		{
+			variant === 'bios-vs-daemon' && (
+				<>
+					{/* BIOS SmartGuardian baseline */}
+					<path class="bios" d={linePath(biosCurve)} />
+					<circle class="dot-bios" cx={x(35)} cy={y(23.5)} r="3.5" />
+					<circle class="dot-bios" cx={x(91)} cy={y(100)} r="3.5" />
+					<text class="lbl-bios" x={x(35) - 6} y={y(23.5) - 9} text-anchor="end">
+						35°C · 24%
+					</text>
+					<text class="lbl-bios" x={x(91) + 4} y={y(100) + 17} text-anchor="middle">
+						91°C · 100%
+					</text>
+
+					{/* Idle zero-RPM branch */}
+					<path class="idle" d={linePath(idleStop)} />
+					<circle class="dot-idle" cx={x(45)} cy={y(0)} r="3.5" />
+					<text class="lbl-idle" x={x(35)} y={y(0) - 9} text-anchor="middle">
+						idle stop ≤45°C
+					</text>
+
+					{/* Userspace daemon curve */}
+					<path class="daemon" d={linePath(daemonDefault)} />
+					{daemonDots.map((pt) => (
+						<>
+							<circle class="dot-daemon" cx={x(pt.t)} cy={y(pt.d)} r="4" />
+							<text
+								class="lbl-daemon"
+								x={x(pt.t) + pt.dx}
+								y={y(pt.d) + pt.dy}
+								text-anchor={pt.anchor}
+							>
+								{pt.label}
+							</text>
+						</>
+					))}
+
+					{/* Legend */}
+					<g transform={`translate(${LEFT + 18}, ${TOP + 16})`}>
+						<line class="daemon" x1="0" y1="0" x2="24" y2="0" />
+						<text class="legend" x="32" y="4">gtr9-fan-control (multi-sensor)</text>
+
+						<line class="bios" x1="0" y1="22" x2="24" y2="22" />
+						<text class="legend" x="32" y="26">BIOS SmartGuardian (temp1 only)</text>
+
+						<line class="idle" x1="0" y1="44" x2="24" y2="44" />
+						<text class="legend" x="32" y="48">idle zero-RPM (≤45°C, low load)</text>
+					</g>
+				</>
+			)
+		}
+
+		{
+			variant === 'normal-duty-cap' && (
+				<>
+					{/* Uncapped default reference */}
+					<path class="bios" d={linePath(uncappedZoom)} />
+
+					{/* --max=50 clamped curve */}
+					<path class="cap50" d={linePath(cap50Curve)} />
+					<circle class="dot-cap50" cx={x(78)} cy={y(50)} r="3.8" />
+					<circle class="dot-cap50" cx={x(84)} cy={y(50)} r="3.8" />
+					<text class="lbl-cap50" x={x(81)} y={y(50) + 18} text-anchor="middle">
+						clamped 50% (78–84°C)
+					</text>
+
+					{/* --max=80 curve */}
+					<path class="daemon" d={linePath(cap80Curve)} />
+					<circle class="dot-daemon" cx={x(70)} cy={y(44)} r="3.8" />
+					<circle class="dot-daemon" cx={x(78)} cy={y(60)} r="3.8" />
+					<circle class="dot-daemon" cx={x(84)} cy={y(80)} r="4.5" />
+					<circle class="dot-daemon" cx={x(85)} cy={y(100)} r="4" />
+
+					<text class="lbl-daemon" x={x(84) - 10} y={y(80) - 8} text-anchor="end">
+						84°C · 80% (injected knee)
+					</text>
+					<text class="lbl-daemon" x={x(85) - 6} y={y(100) - 10} text-anchor="end">
+						85°C · 100%
+					</text>
+
+					{/* Legend */}
+					<g transform={`translate(${LEFT + 18}, ${TOP + 16})`}>
+						<line class="bios" x1="0" y1="0" x2="24" y2="0" />
+						<text class="legend" x="32" y="4">default curve (uncapped)</text>
+
+						<line class="daemon" x1="0" y1="22" x2="24" y2="22" />
+						<text class="legend" x="32" y="26">fanctl auto --max=80</text>
+
+						<line class="cap50" x1="0" y1="44" x2="24" y2="44" />
+						<text class="legend" x="32" y="48">fanctl auto --max=50</text>
+					</g>
+				</>
+			)
+		}
+	</svg>
+	<figcaption><slot /></figcaption>
+</figure>
+
+<style>
+	.fan-fig {
+		margin: 2.2em 0;
+	}
+	svg {
+		display: block;
+		width: 100%;
+		height: auto;
+		overflow: visible;
+	}
+	figcaption {
+		font-family: var(--font-sans);
+		font-size: 0.85rem;
+		line-height: 1.5;
+		color: var(--ink-faint);
+		text-align: center;
+		margin-top: 0.65em;
+	}
+	figcaption :global(p) {
+		margin: 0;
+	}
+	.axis {
+		stroke: var(--rule);
+		stroke-width: 1.5;
+		fill: none;
+	}
+	.tick-mark {
+		stroke: var(--rule);
+		stroke-width: 1.2;
+	}
+	.grid {
+		stroke: var(--rule);
+		stroke-width: 1;
+		stroke-dasharray: 2 5;
+		opacity: 0.65;
+	}
+	.crit-guide,
+	.cap-guide {
+		stroke: var(--ink-faint);
+		stroke-width: 1;
+		stroke-dasharray: 4 5;
+		opacity: 0.5;
+	}
+	.emergency-band {
+		fill: var(--accent);
+		opacity: 0.1;
+	}
+	.band-lbl {
+		fill: var(--accent);
+		font-family: var(--font-mono);
+		font-size: 11.5px;
+		font-weight: 500;
+	}
+	.tick,
+	.axis-lbl {
+		fill: var(--ink-faint);
+		font-family: var(--font-mono);
+		font-size: 12px;
+	}
+	.legend {
+		fill: var(--ink-soft);
+		font-family: var(--font-mono);
+		font-size: 12px;
+	}
+	.bios {
+		stroke: var(--ink-faint);
+		stroke-width: 2;
+		stroke-dasharray: 6 5;
+		fill: none;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.dot-bios {
+		fill: var(--paper);
+		stroke: var(--ink-faint);
+		stroke-width: 2;
+	}
+	.lbl-bios {
+		fill: var(--ink-faint);
+		font-family: var(--font-mono);
+		font-size: 11.5px;
+	}
+	.idle {
+		stroke: var(--ink-soft);
+		stroke-width: 2.2;
+		stroke-dasharray: 2 5;
+		fill: none;
+		stroke-linecap: round;
+	}
+	.dot-idle {
+		fill: var(--ink-soft);
+	}
+	.lbl-idle {
+		fill: var(--ink-soft);
+		font-family: var(--font-mono);
+		font-size: 11.5px;
+	}
+	.daemon {
+		stroke: var(--accent);
+		stroke-width: 2.6;
+		fill: none;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.dot-daemon {
+		fill: var(--accent);
+	}
+	.lbl-daemon {
+		fill: var(--accent);
+		font-family: var(--font-mono);
+		font-size: 11.5px;
+		font-weight: 500;
+	}
+	.cap50 {
+		stroke: var(--ink-soft);
+		stroke-width: 2.1;
+		fill: none;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+	.dot-cap50 {
+		fill: var(--paper);
+		stroke: var(--ink-soft);
+		stroke-width: 2;
+	}
+	.lbl-cap50 {
+		fill: var(--ink-soft);
+		font-family: var(--font-mono);
+		font-size: 11.5px;
+	}
+</style>

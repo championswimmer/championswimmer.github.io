@@ -1,0 +1,206 @@
+---
+title: "Manual Fan Control on the Beelink GTR9 Pro (Linux)"
+description: "Reading and writing IT8613E PWM registers through Linux hwmon, why a userspace curve with a normal-duty cap beats the BIOS fan controller, and the fanctl wrapper that manages it."
+pubDate: 2026-12-06
+tags: [linux, hardware, beelink, strix-halo, pwm, systemd, ai-assisted]
+draft: false
+---
+
+import Gtr9FanCurves from '../../../components/figures/Gtr9FanCurves.astro';
+
+The Beelink GTR9 Pro (AMD Ryzen AI Max+ 395, Strix Halo) is a great compact box for sustained local workloads like [running `llama.cpp` over Vulkan](/posts/running-llamacpp-compiled-from-source-on-amd-strix-halo-395/) or heavy parallel builds. Under Linux, though, leaving its dual-fan cooling entirely to the stock firmware leaves you with two annoyances: the BIOS fan curve reacts only to a single motherboard sensor, and it ramps abruptly or waits too long when the APU heats up.
+
+On this machine (Ubuntu 26.04 on kernel `7.0`), cooling is managed by a two-layer setup: a Rust systemd daemon (`gtr9-fan-control`) that polls CPU, GPU, motherboard, and NVMe temperatures, plus a small CLI wrapper called `fanctl` that lets you inspect status, lock fans to a manual duty, hand control back to the BIOS, or cap the automatic curve's normal duty ceiling.
+
+The wrapper, installer, and test suite are published at [github.com/championswimmer/fanctl-cap](https://github.com/championswimmer/fanctl-cap).
+
+## The hardware interface: `IT8613E` via `it87`
+
+The GTR9 Pro routes its fans through an ITE **IT8613E** Super I/O chip. Out of the box, Linux doesn't bind it unless the out-of-tree DKMS `it87` driver is loaded with resource conflict checking disabled:
+
+```text
+/etc/modprobe.d/it87.conf      -> options it87 ignore_resource_conflict=1
+/etc/modules-load.d/it87.conf  -> it87
+```
+
+Once loaded, `it87` exposes an `it8613` `hwmon` device under `/sys/class/hwmon/hwmon*`. On this unit, the channels behave asymmetrically:
+
+- **`pwm2` drives `fan2`** and has a working tachometer (`fan2_input`): roughly 859 RPM at PWM 38 (15%), ~940 RPM at PWM 40, and ~3590 RPM at PWM 255 (100%).
+- **`pwm3` drives the second fan**, but has no usable tachometer (`fan3_input` reads `0`). Both PWM channels run at ~23.4 kHz and are always driven in lockstep.
+
+```mermaid
+flowchart LR
+    CLI["fanctl CLI"] -->|"auto / auto --max=N"| SD["systemd + drop-in"]
+    CLI -->|"0-100 / bios"| SYS["/sys/class/hwmon/it8613"]
+    SD -->|"runs"| D["gtr9-fan-control"]
+    TEMP["k10temp · amdgpu · nvme · it8613"] -->|"temps"| D
+    D -->|"writes pwm2, pwm3"| SYS
+    SYS -->|"fan2_input RPM"| D
+    SYS -->|"status"| CLI
+```
+
+## Reading PWM, RPM, and temperatures
+
+The first rule of talking to `hwmon` from a shell script is **never hardcode `hwmon1`**. Device indices shift across boots and kernel updates depending on probe order (`acpitz`, `nvme`, `k10temp`, `amdgpu`, `it8613`). Instead, `ite_dir()` scans `/sys/class/hwmon/hwmon*/name` until it finds `it8613`:
+
+```bash
+ite_dir() {
+    if [ -n "${FANCTL_HWMON_DIR:-}" ]; then
+        echo "$FANCTL_HWMON_DIR"
+        return
+    fi
+    local n
+    for n in /sys/class/hwmon/hwmon*/name; do
+        [ "$(cat "$n")" = it8613 ] && { dirname "$n"; return; }
+    done
+    die "it8613 hwmon device not found (is the it87 driver loaded?)"
+}
+```
+
+With the `it8613` directory in hand, `fanctl status` reads raw kernel attributes rather than guessing state:
+
+1. **Mode detection**: checks `systemctl is-active --quiet gtr9-fan-control` first (and checks `/etc/gtr9-fan-control.fanctl-max` for an active normal-duty cap). If the daemon isn't running, it reads `pwm2_enable`: `2` means the IT8613E firmware SmartGuardian controller is in charge, and `1` means manual fixed-duty PWM.
+2. **Duty cycle**: reads `pwm2` and `pwm3` (`0–255`) and converts `pwm2` to a rounded percentage in pure shell integer arithmetic: `(pwm2 * 100 + 127) / 255`.
+3. **Fan speed & thermals**: reads `fan2_input` directly in RPM, then walks `hwmon*/name` again for `k10temp` and `amdgpu`, dividing `temp1_input` (millidegrees Celsius) by `1000`.
+
+```bash
+echo "mode:  $mode"
+echo "duty:  $(( ($(cat "$h/pwm2") * 100 + 127) / 255 ))% (pwm2=$(cat "$h/pwm2") pwm3=$(cat "$h/pwm3"))"
+echo "fan2:  $(cat "$h/fan2_input") RPM"
+for t in /sys/class/hwmon/hwmon*/name; do
+    case "$(cat "$t")" in
+        k10temp) echo "cpu:   $(( $(cat "$(dirname "$t")/temp1_input") / 1000 ))°C" ;;
+        amdgpu)  echo "gpu:   $(( $(cat "$(dirname "$t")/temp1_input") / 1000 ))°C" ;;
+    esac
+done
+```
+
+On an idle desktop with an 80% normal-duty cap active, `fanctl status` reports:
+
+```text
+mode:  auto (temperature curve, 80% normal-duty cap; emergency paths may use 100%, gtr9-fan-control)
+duty:  15% (pwm2=38 pwm3=38)
+fan2:  859 RPM
+cpu:   45°C
+gpu:   43°C
+```
+
+## Writing PWM safely (and handing back to BIOS)
+
+Locking both fans to a fixed duty (for instance, `fanctl 60` before kicking off a long benchmark or inference run) looks trivial on paper, but there is one ordering trap built into the systemd unit:
+
+```ini
+ExecStopPost=/usr/local/sbin/gtr9-fan-control restore
+```
+
+When `gtr9-fan-control` stops, `ExecStopPost` runs `restore`, which resets the IT8613E registers back to firmware automatic mode. If you wrote your manual PWM values *before* stopping the daemon, `ExecStopPost` would immediately overwrite them.
+
+So the manual branch stops the service **first**, guards against accidentally stalling the fans below `MIN_SAFE=15` unless `--force` is passed, switches `pwm2_enable` and `pwm3_enable` to `1` (manual mode), converts the requested percentage back to `0–255` with `(pct * 255 + 50) / 100`, and writes `pwm2` and `pwm3` together:
+
+```bash
+pct=$((10#$cmd))
+if [ "$pct" -lt "$MIN_SAFE" ] && [ "$force" -ne 1 ]; then
+    die "${pct}% is below ${MIN_SAFE}% and may stop the fan; rerun with --force"
+fi
+as_root "${ORIGINAL_ARGS[@]}"
+h=$(ite_dir)
+systemctl stop "$DAEMON"
+pwm=$(( (pct * 255 + 50) / 100 ))
+echo 1 > "$h/pwm2_enable"
+echo 1 > "$h/pwm3_enable"
+echo "$pwm" > "$h/pwm2"
+echo "$pwm" > "$h/pwm3"
+```
+
+Because `gtr9-fan-control` is stopped rather than disabled, a fixed manual duty lasts until `fanctl auto`, `fanctl bios`, or the next reboot.
+
+Handing control back to the firmware (`fanctl bios`) stops the daemon and explicitly restores the firmware's `pwm*_auto_start=60` floor before flipping `pwm2_enable` and `pwm3_enable` back to `2`:
+
+```bash
+set_firmware() {
+    local h=$1 p
+    for p in 2 3; do
+        echo "$AUTO_START" > "$h/pwm${p}_auto_start"
+        echo 2 > "$h/pwm${p}_enable"
+    done
+}
+```
+
+## Why userspace control beats the BIOS fan controller
+
+Inspecting the live `it8613` SmartGuardian registers reveals why the firmware curve feels coarse on Linux:
+
+```text
+pwm2_auto_channels_temp    = 1       # bound to motherboard temp1 only
+pwm2_auto_point1_temp      = 30000   # 30°C
+pwm2_auto_point1_temp_hyst = 26000   # 26°C
+pwm2_auto_point2_temp      = 35000   # 35°C (steps to auto_start = 60 / ~23.5%)
+pwm2_auto_point3_temp      = 91000   # 91°C (100% endpoint)
+pwm2_auto_slope            = 8
+```
+
+The hardware SmartGuardian loop is locked to a single board sensor (`temp1`), jumps straight to ~24% duty at 35°C, and then climbs along a single fixed slope all the way to 91°C.
+
+<Gtr9FanCurves variant="bios-vs-daemon">
+  Firmware SmartGuardian (dashed) vs. the default userspace curve (solid) from
+  <code>/etc/gtr9-fan-control.conf</code>, including the idle zero-RPM stop branch.
+</Gtr9FanCurves>
+
+Moving the curve to userspace fixes five structural limitations of that chip-level controller:
+
+1. **Multi-sensor control temperature**: `gtr9-fan-control` monitors `k10temp` (CPU), `amdgpu` (GPU), motherboard `temp1..3`, and both NVMe drives instead of reacting only to a lagging board thermistor (`temp1`).
+2. **Better acoustic shape**: the default curve (`0:15,50:20,60:28,70:44,78:60,85:100`) stays quieter through light desktop loads (15–28% up to 60°C instead of ramping past 50% early), while hitting 100% decisively at 85°C rather than waiting for 91°C.
+3. **Anti-hunting damping**: Strix Halo boosts fast on short bursts. A 2-second poll interval combined with `hysteresis_c=4` and `fall_delay_seconds=30` prevents fans from pulsing up and down every few seconds.
+4. **Load-aware zero-RPM idle**: if every CPU core is `≤10%` busy, GPU is `≤5%` busy, and CPU/GPU, motherboard, and SSD sensors are all `≤45°C` for 30 seconds (`fan_stop_idle_seconds=30`), the fans stop completely, resuming at 50°C or as soon as load returns.
+5. **Explicit fail-safes**: `fan2_input` is checked while commanded to run (`fan_stall_seconds=10`), invalid temperature readings trigger a 100% emergency override, and systemd `ExecStopPost` hands control back to firmware if the daemon exits.
+
+## Capping normal duty with `fanctl auto --max=80`
+
+Under sustained Strix Halo inference or compilation, temperatures often settle right in the `78°C–84°C` band. On the stock daemon curve, that pushes duty steeply from 60% toward 100%, where the last 20% of fan speed adds much more noise than cooling.
+
+The catch was that the installed `/usr/local/sbin/gtr9-fan-control` daemon is a stripped Rust binary whose only subcommands are `run`, `restore`, `validate`, and `status` — it has no `--max` flag. Instead of patching the binary or mutating `/etc/gtr9-fan-control.conf`, `fanctl-cap` generates a separate validated config and wires it in with a durable systemd drop-in:
+
+- `/etc/gtr9-fan-control.fanctl-max.conf` — derived copy of the original config with the clamped curve
+- `/etc/gtr9-fan-control.fanctl-max` — records the active cap for `fanctl status`
+- `/etc/systemd/system/gtr9-fan-control.service.d/10-fanctl-max.conf` — overrides `ExecStart` to pass the capped config across reboots
+
+Crucially, **this is a normal-duty cap, not an absolute PWM ceiling**. The daemon's validator requires the curve to end at `critical_temp_c:100` (`85:100`), and emergency paths (invalid sensors, stalled fan recovery, and hitting `85°C`) are deliberately preserved. To achieve that cleanly, `build_capped_config()` clamps every point below `critical_temp_c` to `min(duty, cap)` and injects a `(critical_temp_c - 1):cap` knee (for example `84:80`) right before `85:100`:
+
+<Gtr9FanCurves variant="normal-duty-cap">
+  How <code>fanctl auto --max=80</code> and <code>--max=50</code> clamp normal curve points and
+  insert an 84°C knee while preserving the 85°C critical 100% step.
+</Gtr9FanCurves>
+
+Here is the core `awk` curve transform and pre-flight validation inside `build_capped_config()`:
+
+```bash
+if (t < critical) {
+    if (t == critical-1) d=cap
+    else if (d > cap) d=cap
+    emit_point(t, d)
+    saw_before=1
+} else if (t == critical) {
+    if (d != 100) exit 23
+    saw_critical=1
+} else {
+    exit 24
+}
+...
+if (last_t != critical-1) emit_point(critical-1, cap)
+emit_point(critical, 100)
+```
+
+Before any file in `/etc` is touched, the generated config is passed through `/usr/local/sbin/gtr9-fan-control validate`, and if `systemctl daemon-reload` or `systemctl restart` fails, `install_cap()` rolls back the snapshot of any previous cap files. Running `sudo fanctl auto` (or `--max=100`) removes the drop-in and extra state files, leaving `/etc/gtr9-fan-control.conf` untouched.
+
+## Day-to-day commands
+
+```bash
+fanctl                   # show mode, PWM/duty %, fan2 RPM, CPU/GPU temps
+fanctl auto --max=80     # durable 80% normal-duty cap (85°C emergency 100% intact)
+fanctl 60                # lock both fans at 60% fixed duty until auto/bios/reboot
+fanctl 10 --force        # allow duties below 15% (may stop fans)
+fanctl bios              # restore IT8613E firmware SmartGuardian control
+fanctl auto              # remove any --max cap and resume default curve
+```
+
+The full script, `install.sh` (which backs up any existing `/usr/local/bin/fanctl` before installing), and the offline mock test suite (`./tests/test_fanctl.sh`) are in the [fanctl-cap repository](https://github.com/championswimmer/fanctl-cap).
